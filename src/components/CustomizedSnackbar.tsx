@@ -128,8 +128,7 @@ const CustomizedSnackbar: React.FC = () => {
   };
 
   const severity = snackbar.severity || "info";
-  const fontFamily =
-    localStorage.getItem("lang") === "fa" ? "Vazirmatn" : "Inter";
+  const fontFamily = "Inter";
 
   return (
     <div className="fixed bottom-4 left-4 z-9999 pointer-events-none">
