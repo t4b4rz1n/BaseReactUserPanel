@@ -32,7 +32,7 @@ const PageLoader: React.FC = ({}) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black overflow-hidden">
+    <div className="fixed inset-0 z-200 flex flex-col items-center justify-center bg-black overflow-hidden">
       <motion.div
         className="absolute w-[400px] h-[400px] border-2 border-primary/20 rounded-full"
         animate={{ scale: [1, 1.3, 1], opacity: [0, 0.7, 0] }}

@@ -132,7 +132,7 @@ const CustomizedSnackbar: React.FC = () => {
     localStorage.getItem("lang") === "fa" ? "Vazirmatn" : "Inter";
 
   return (
-    <div className="fixed bottom-4 left-4 z-[9999] pointer-events-none">
+    <div className="fixed bottom-4 left-4 z-9999 pointer-events-none">
       <AnimatePresence mode="wait">
         {snackbar.open && (
           <motion.div
@@ -197,7 +197,7 @@ const CustomizedSnackbar: React.FC = () => {
                     damping: 20,
                   }}
                   className={`
-                    flex-shrink-0 p-2 rounded-xl
+                    shrink-0 p-2 rounded-xl
                     ${getIconColor(severity)}
                     ${severity === "success" ? "bg-green-400/20" : ""}
                     ${severity === "error" ? "bg-red-400/20" : ""}
@@ -236,7 +236,7 @@ const CustomizedSnackbar: React.FC = () => {
                   whileTap={{ scale: 0.95 }}
                   onClick={handleClose}
                   className="
-                    flex-shrink-0 p-1.5 rounded-lg
+                    shrink-0 p-1.5 rounded-lg
                     text-white/60 hover:text-white
                     transition-all duration-100
                     hover:bg-white/10
