@@ -1,20 +1,11 @@
 const translations = {
-  en: {
-    now: "Just now",
-    minute: "{{count}}m ago",
-    hour: "{{count}}h ago",
-    day: "{{count}}d ago",
-  },
-  fa: {
-    now: "همین الان",
-    minute: "{{count}} دقیقه پیش",
-    hour: "{{count}} ساعت پیش",
-    day: "{{count}} روز پیش",
-  },
+  now: "Just now",
+  minute: "{{count}}m ago",
+  hour: "{{count}}h ago",
+  day: "{{count}}d ago",
 };
 
 const PassedTimeConverter = (date: string): string => {
-  const lang = (localStorage.getItem("lang") || "en") as "en" | "fa";
   const updatedAt = new Date(date);
   const now = new Date();
 
@@ -23,21 +14,21 @@ const PassedTimeConverter = (date: string): string => {
   );
 
   if (diffInSeconds < 60) {
-    return translations[lang].now;
+    return translations.now;
   }
 
   const days = Math.floor(diffInSeconds / (3600 * 24));
   if (days > 0) {
-    return translations[lang].day.replace("{{count}}", days.toString());
+    return translations.day.replace("{{count}}", days.toString());
   }
 
   const hours = Math.floor((diffInSeconds % (3600 * 24)) / 3600);
   if (hours > 0) {
-    return translations[lang].hour.replace("{{count}}", hours.toString());
+    return translations.hour.replace("{{count}}", hours.toString());
   }
-
+  
   const minutes = Math.floor((diffInSeconds % 3600) / 60);
-  return translations[lang].minute.replace("{{count}}", minutes.toString());
+  return translations.minute.replace("{{count}}", minutes.toString());
 };
 
 export default PassedTimeConverter;

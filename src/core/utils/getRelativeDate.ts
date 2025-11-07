@@ -1,7 +1,5 @@
 import { formatDistanceToNow } from "date-fns";
-import { faIR, enUS } from "date-fns/locale";
-
-import { getCurrentLocale } from "./getCurrentLocale";
+import { enUS } from "date-fns/locale";
 
 const RELATIVE_DATE_CONFIG = {
   addSuffix: true,
@@ -9,18 +7,8 @@ const RELATIVE_DATE_CONFIG = {
 };
 
 export function getRelativeDate(date: Date) {
-  const locale = getCurrentLocale();
-
-  switch (locale) {
-    case "fa":
-      return formatDistanceToNow(date, {
-        ...RELATIVE_DATE_CONFIG,
-        locale: faIR,
-      });
-    case "en":
-      return formatDistanceToNow(date, {
-        ...RELATIVE_DATE_CONFIG,
-        locale: enUS,
-      });
-  }
+  return formatDistanceToNow(date, {
+    ...RELATIVE_DATE_CONFIG,
+    locale: enUS,
+  });
 }

@@ -63,8 +63,7 @@ axiosClient.interceptors.request.use(
     }
 
     // Add language header
-    const language = localStorage.getItem("lang") || "fa";
-    config.headers.set("Accept-Language", language);
+    config.headers.set("Accept-Language", "en");
 
     // Add workspace ID header
     const workspaceId = getWorkspaceId();
@@ -85,7 +84,7 @@ axiosClient.interceptors.response.use(
     // Handle successful responses
     return response;
   },
-  (error) => {    
+  (error) => {
     // Handle 401 unauthorized errors
     if (error?.response?.status === 401) {
       localStorage.removeItem(AUTH_STORAGE_KEY);
