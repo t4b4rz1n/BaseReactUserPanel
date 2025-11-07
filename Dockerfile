@@ -1,21 +1,13 @@
 FROM node:20-alpine AS development
 
 # Set environment variables
-ARG VITE_API_BASE_URL="https://api.tabarzin.com/api"
+ARG VITE_API_BASE_URL="your api base url"
 ARG VITE_API_VERSION="v1"
 ARG VITE_API_TIMEOUT="30000"
-ARG VITE_DOCKER_WORKER="https://api.tabarzin.com/s3/workers/v1/tabarzin_worker.docker.zip"
-ARG VITE_WINDOWS_WORKER="https://api.tabarzin.com/s3/workers/v1/tabarzin_worker.windows.zip"
-ARG VITE_LINUX_WORKER="https://s3.tabarzin.com/tabarzin/workers/v1/tabarzin_worker.linux.zip"
-ARG VITE_API_ALLOWED_ORIGIN= "https://admin.tabarzin.com"
 
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 ENV VITE_API_VERSION=$VITE_API_VERSION
 ENV VITE_API_TIMEOUT=$VITE_API_TIMEOUT
-ENV VITE_DOCKER_WORKER=$VITE_DOCKER_WORKER
-ENV VITE_WINDOWS_WORKER=$VITE_WINDOWS_WORKER
-ENV VITE_LINUX_WORKER=$VITE_LINUX_WORKER
-ENV VITE_API_ALLOWED_ORIGIN=$VITE_API_ALLOWED_ORIGIN
 
 # Add a work directory
 WORKDIR /app
