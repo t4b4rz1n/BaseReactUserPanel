@@ -1,9 +1,9 @@
 import axios, {
   type AxiosInstance,
-  type InternalAxiosRequestConfig,
   type AxiosResponse,
+  type InternalAxiosRequestConfig,
 } from "axios";
-import { getApiUrl, API_TIMEOUT } from "./config";
+import { API_TIMEOUT, getApiUrl } from "./config";
 
 // Create axios instance with default config
 const axiosClient: AxiosInstance = axios.create({
@@ -32,27 +32,6 @@ const getAuthToken = (): string | null => {
   return null;
 };
 
-// Helper function to get workspace ID
-const getWorkspaceId = (): string | null => {
-  try {
-    const workspaceStorage = localStorage.getItem("workspace-storage");
-    if (workspaceStorage) {
-      const workspaceData = JSON.parse(workspaceStorage);
-      if (
-        workspaceData &&
-        workspaceData.state &&
-        workspaceData.state.workspace !== null
-      ) {
-        return workspaceData.state.workspace;
-      }
-    }
-    return null;
-  } catch (error) {
-    console.error("Error getting workspace data", error);
-    return null;
-  }
-};
-
 // Request interceptor
 axiosClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
@@ -64,12 +43,6 @@ axiosClient.interceptors.request.use(
 
     // Add language header
     config.headers.set("Accept-Language", "en");
-
-    // Add workspace ID header
-    const workspaceId = getWorkspaceId();
-    if (workspaceId) {
-      config.headers.set("X-Workspace-ID", workspaceId);
-    }
 
     return config;
   },

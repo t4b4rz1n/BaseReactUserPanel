@@ -12,6 +12,7 @@ export interface ApiResponseList<DataType> {
   current_page: number;
   results: DataType;
 }
+
 export interface ApiResponse<DataType> {
   message: string;
   data: DataType;
@@ -114,5 +115,4 @@ export class ApiService {
   }
 }
 
-// Export both the new ApiService and the legacy DataProvider for backward compatibility
 export default ApiService;
