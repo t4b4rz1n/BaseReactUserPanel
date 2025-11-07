@@ -1,26 +1,17 @@
-import { Outlet, useLocation } from "react-router-dom";
-import { Appbar } from "../components";
-import HackerBackground from "../../workers/components/HackerBackground";
+import { Outlet } from "react-router-dom";
 import { PrivateRoute } from "../../auth/components";
+import { Appbar } from "../components";
 
 const MainLayout = () => {
-  const location = useLocation();
-  const isTemplatesPage = location.pathname.startsWith("/templates");
-
   return (
     <div className={` text-white min-h-screen font-sans relative`}>
-      <HackerBackground />
       <div className="relative z-10">
-        <Appbar isTemplatesPage={isTemplatesPage} />
+        <Appbar />
         <main>
           <PrivateRoute>
-            {isTemplatesPage ? (
+            <div className="max-w-[87.5rem] mx-auto px-4">
               <Outlet />
-            ) : (
-              <div className="max-w-[87.5rem] mx-auto px-4">
-                <Outlet />
-              </div>
-            )}
+            </div>
           </PrivateRoute>
         </main>
       </div>

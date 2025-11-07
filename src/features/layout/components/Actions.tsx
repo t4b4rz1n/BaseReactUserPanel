@@ -1,56 +1,37 @@
-import { motion } from "framer-motion";
-import {
-  Globe,
-  LogOut,
-  Settings,
-  Sparkles,
-  ChevronRight,
-  User,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { LogOut, User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuthStore } from "../../auth/store/auth.store";
-import { useWorkspaceStore } from "../store/layout.store";
-import FeedbackDialog from "./FeedbackDialog";
-import CustomMenu from "../../../components/CustomMenu";
 
 const Actions = () => {
-  const { t, i18n } = useTranslation("layout");
   const user = useAuthStore((state) => state.user);
   const clearAuth = useAuthStore((state) => state.clearAuth);
-  const setWorkspace = useWorkspaceStore((state) => state.setWorkspace);
-  const navigate = useNavigate();
 
-  const menuActionNames: string[] = t("AppbarComponent.ActionMenu", {
-    returnObjects: true,
-  });
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const handleLogout = () => {
     clearAuth();
-    setWorkspace(null);
+    setIsOpen(false);
   };
 
-  const handleChangeLang = (lang: string) => {
-    i18n.changeLanguage(lang);
-    localStorage.setItem("lang", lang);
-    location.reload();
-  };
+  const handleToggle = () => setIsOpen(!isOpen);
+  const handleClose = () => setIsOpen(false);
 
-  const menuItems = [
-    {
-      name: menuActionNames[1],
-      icon: <Settings size={18} />,
-      action: () => navigate("/settings"),
-    },
-    {
-      name: menuActionNames[3],
-      icon: <Globe size={18} />,
-      action: () => handleChangeLang(i18n.language === "en" ? "fa" : "en"),
-    },
-  ];
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        handleClose();
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const userAvatarButton = (
-    <motion.div
+    <motion.button
+      onClick={handleToggle}
       className="relative w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 hover:border-zinc-500 transition-colors"
       whileTap={{ scale: 0.9 }}
     >
@@ -63,73 +44,38 @@ const Actions = () => {
       ) : (
         <User className="m-auto h-full" />
       )}
-    </motion.div>
+    </motion.button>
   );
 
   return (
     <div className="flex items-center gap-3 sm:gap-4 text-zinc-200">
       {user ? (
         <>
-          <div className="hidden sm:block">
-            <FeedbackDialog />
-          </div>
+          <div className="relative" ref={menuRef}>
+            {userAvatarButton}
 
-          <CustomMenu trigger={userAvatarButton} position="dropdown-end">
-            <div className="p-2 space-y-1">
-              {/* User Info Header */}
-              <Link
-                to="/settings"
-                className="block p-3 border-b border-base-content/10 mb-2 group"
-              >
-                <div className="flex items-center gap-3">
-                  <p className="font-semibold text-base-content flex-1 truncate">
-                    @{user.email.split("@")[0]}
-                  </p>
-                  <p className="text-sm text-base-content/70 group-hover:text-base-content transition-colors">
-                    {t("AppbarComponent.viewProfile")}
-                  </p>
-                  <ChevronRight
-                    size={16}
-                    className="text-base-content/50 group-hover:text-base-content transition-colors rtl:rotate-180"
-                  />
-                </div>
-              </Link>
-
-              {/* Upgrade Button */}
-              <button
-                onClick={() => navigate("/settings/billing")}
-                className="w-full text-left p-3 my-1 rounded-lg flex items-center gap-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold transition-transform transform hover:scale-105"
-              >
-                <Sparkles size={18} />
-                <span>{menuActionNames[0]}</span>
-              </button>
-
-              <hr className="border-base-content/10 my-2" />
-
-              {/* Menu Items */}
-              {menuItems.map((item, index) => (
-                <button
-                  key={index}
-                  onClick={item.action}
-                  className="w-full text-left p-3 rounded-lg flex items-center gap-3 text-base-content/90 hover:bg-base-content/10 hover:text-base-content transition-colors"
+            <AnimatePresence>
+              {isOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="absolute top-full right-0 mt-2 w-72 origin-top-right bg-zinc-900/85 backdrop-blur-lg border border-white/10 rounded-2xl shadow-2xl z-50"
                 >
-                  {item.icon}
-                  <span>{item.name}</span>
-                </button>
-              ))}
-
-              <hr className="border-base-content/10 my-2" />
-
-              {/* Logout Button */}
-              <button
-                onClick={handleLogout}
-                className="w-full text-left p-3 rounded-lg flex items-center gap-3 text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
-              >
-                <LogOut size={18} />
-                <span>{menuActionNames[2]}</span>
-              </button>
-            </div>
-          </CustomMenu>
+                  <div className="p-2 space-y-1">
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left p-3 rounded-lg flex items-center gap-3 text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
+                    >
+                      <LogOut size={18} />
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </>
       ) : (
         <motion.div
@@ -144,7 +90,7 @@ const Actions = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {t("AppbarComponent.signUp")}
+              Sign Up
             </motion.button>
           </Link>
           <Link to="/auth/sign-in">
@@ -156,7 +102,7 @@ const Actions = () => {
               }}
               whileTap={{ scale: 0.95 }}
             >
-              {t("AppbarComponent.LoginButton")}
+              Login
             </motion.button>
           </Link>
         </motion.div>

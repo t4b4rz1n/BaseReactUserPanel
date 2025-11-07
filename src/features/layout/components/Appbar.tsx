@@ -1,19 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../../auth/store/auth.store";
 import Actions from "./Actions";
-import SectionsLink from "./SectionsLink";
 import UserStatus from "./UserStatus";
 
-interface AppbarProps {
-  isTemplatesPage?: boolean;
-}
-
-const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
-  const { t } = useTranslation("layout");
+const Appbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -39,22 +32,10 @@ const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
         <div className="w-10 h-10 rounded-full bg-zinc-800/80 border border-zinc-700 flex items-center justify-center shadow-lg">
           <img
             src="/images/logo.png"
-            alt={t("AppbarComponent.logoAlt")}
+            alt="Logo" // t("...") removed
             className="w-6 h-6 transition-transform duration-300 group-hover:scale-110"
           />
         </div>
-        <motion.div
-          className="absolute -top-1 -right-1 text-yellow-300"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: isOpen ? 0 : 1 }}
-          whileHover={{
-            scale: [1, 1.5, 1.2],
-            rotate: [0, 180, 360],
-            transition: { duration: 0.8, repeat: Infinity },
-          }}
-        >
-          <Sparkles className="w-4 h-4" />
-        </motion.div>
       </motion.div>
     </Link>
   );
@@ -66,11 +47,7 @@ const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
         className={`fixed left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ease-in-out
-          ${
-            isTemplatesPage
-              ? "w-full top-0 rounded-none"
-              : "w-[calc(100%-2rem)] max-w-7xl top-4 rounded-2xl"
-          }
+          w-[calc(100%-2rem)] max-w-7xl top-4 rounded-2xl
           ${
             isScrolled
               ? "bg-zinc-900/80 backdrop-blur-xl border-zinc-700/80 shadow-2xl"
@@ -88,9 +65,7 @@ const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
             )}
           </div>
 
-          <motion.nav className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <SectionsLink onLinkClick={closeMenu} />
-          </motion.nav>
+          {/* SectionsLink navigation removed from here */}
 
           <div className="hidden sm:flex items-center">
             <Actions />
@@ -101,7 +76,7 @@ const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
               onClick={() => setIsOpen(!isOpen)}
               className="relative p-2 text-zinc-300 hover:text-white transition-colors"
               whileTap={{ scale: 0.9 }}
-              aria-label={t("AppbarComponent.toggleMenu")}
+              aria-label="Toggle Menu" // t("...") removed
             >
               <AnimatePresence initial={false} mode="wait">
                 <motion.div
@@ -128,10 +103,7 @@ const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
               className="sm:hidden overflow-hidden border-t border-zinc-800"
             >
               <div className="pt-4 pb-6 px-4 space-y-6 flex flex-col items-center">
-                <nav className="flex flex-col items-center space-y-2">
-                  <SectionsLink onLinkClick={closeMenu} />
-                </nav>
-                <div className="w-full h-px bg-zinc-800" />
+                {/* SectionsLink navigation removed from here */}
                 <div className="flex flex-col items-center space-y-4">
                   <Actions />
                   {isAuthenticated && <UserStatus />}
@@ -142,11 +114,8 @@ const Appbar = ({ isTemplatesPage = false }: AppbarProps) => {
         </AnimatePresence>
       </motion.header>
 
-      <div
-        className={`transition-all duration-500 ${
-          isTemplatesPage ? "h-[72px]" : "h-24"
-        }`}
-      />
+      {/* This spacer pushes content down below the fixed header */}
+      <div className="h-24" />
     </>
   );
 };
