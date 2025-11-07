@@ -1,7 +1,7 @@
+import { AnimatePresence, motion } from "framer-motion";
+import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { create } from "zustand";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, AlertCircle, Info, X, AlertTriangle } from "lucide-react";
 
 // interfaces
 interface NotificationIcons {
