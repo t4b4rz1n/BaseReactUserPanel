@@ -1,0 +1,56 @@
+{
+  "advancedFilter": {
+    "addFilters": "افزودن فیلتر",
+    "filterBy": "فیلتر بر اساس",
+    "selectFilterType": "نوع فیلتر را انتخاب کنید تا گزینه‌ها را ببینید",
+    "clearAll": "پاک کردن همه",
+    "dateTo": "تاریخ: از {{from}} تا {{to}}",
+    "applyDateRange": "اعمال محدوده تاریخ",
+    "addFilter": "افزودن فیلتر",
+    "searchPlaceholder": "جستجوی {{label}}...",
+    "noOptionsFound": "هیچ گزینه‌ای یافت نشد.",
+    "failedToLoadOptions": "بارگذاری گزینه‌ها ناموفق بود",
+    "loadingOptions": "در حال بارگذاری گزینه‌ها...",
+    "enterValue": "مقدار را وارد کنید...",
+    "filters": {
+      "name": "نام",
+      "status": "وضعیت",
+      "worker_group": "گروه ورکر",
+      "asset_group": "گروه دارایی",
+      "template_ids": "قالب‌ها",
+      "template_tags": "برچسب‌های قالب",
+      "host": "میزبان",
+      "cname": "CNAME",
+      "ip": "آی‌پی",
+      "technologies": "فناوری‌ها",
+      "title": "عنوان",
+      "port": "پورت",
+      "date": "تاریخ"
+    }
+  },
+  "common": {
+    "empty": "(خالی)",
+    "timeRanges": {
+      "day": "روزانه",
+      "week": "هفتگی",
+      "month": "ماهیانه"
+    },
+    "timeUnits": {
+      "day_monday_short": "د",
+      "day_tuesday_short": "س",
+      "day_wednesday_short": "چ",
+      "day_thursday_short": "پ",
+      "day_friday_short": "ج",
+      "day_saturday_short": "ش",
+      "day_sunday_short": "ی",
+
+      "day_monday_full": "دوشنبه",
+      "day_tuesday_full": "سه شنبه",
+      "day_wednesday_full": "چهار شنبه",
+      "day_thursday_full": "پنج شنبه",
+      "day_friday_full": "جمعه",
+      "day_saturday_full": "شنبه",
+      "day_sunday_full": "یکشنبه"
+    }
+  }
+}

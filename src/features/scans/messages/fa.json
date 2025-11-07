@@ -1,0 +1,150 @@
+{
+  "scans": {
+    "title": "داشبورد اسکن‌ها",
+    "subtitle": "اسکن‌های امنیتی خود را نظارت و مدیریت کنید.",
+    "newScan": "اسکن جدید",
+    "searchPlaceholder": "جستجوی اسکن‌ها بر اساس نام...",
+    "totalScans": "تعداد کل اسکن‌ها",
+    "runningScans": "در حال اجرا",
+    "completedScans": "تکمیل شده",
+    "scheduledScans": "زمان‌بندی شده",
+    "noScansFound": "هیچ اسکن یافت نشد.",
+    "vulnerabilityDetails": "جزئیات آسیب‌پذیری",
+    "selectVulnerability": "برای تحلیل داده‌ها، یک مورد را از لیست انتخاب کنید.",
+    "noVulnerabilitiesFound": "هیچ آسیب‌پذیری یافت نشد",
+    "scanCompletedSuccessfully": "این اسکن بدون یافتن هیچ مشکلی به پایان رسید.",
+    "backToAssets": "بازگشت به دارایی‌های تحت تأثیر",
+    "affectedAssets": "دارایی‌های تحت تأثیر {{count}}",
+    "firstSeen": "اولین مشاهده: {{time}}",
+    "host": "هاست",
+    "matchedAt": "مطابقت در",
+    "type": "نوع",
+    "matcherStatus": "وضعیت مطابقت",
+    "positive": "مثبت",
+    "negative": "منفی",
+    "templateId": "شناسه قالب",
+    "templatePath": "مسیر قالب",
+    "tags": "تگ‌ها",
+    "cweId": "شناسه CWE",
+    "author": "نویسنده",
+    "cvss": "CVSS",
+    "reference": "مرجع",
+    "extractedResults": "نتایج استخراج شده",
+    "httpRequest": "درخواست HTTP",
+    "httpResponse": "پاسخ HTTP",
+    "curlCommand": "دستور cURL",
+    "notAvailable": "در دسترس نیست.",
+    "vulnerabilitiesFound": "آسیب‌پذیری‌های یافت‌شده",
+    "scanCard": {
+      "targets": "اهداف",
+      "duration": "مدت زمان"
+    },
+    "scanListItem": {
+      "duration": "مدت زمان",
+      "lastUpdate": "آخرین بروزرسانی"
+    },
+    "time": {
+      "days_ago": "{{count}} روز پیش",
+      "hours_ago": "{{count}} ساعت پیش",
+      "minutes_ago": "{{count}} دقیقه پیش",
+      "justNow": "همین الان",
+      "seconds": "{{count}} ثانیه",
+      "minutes": "{{count}} دقیقه",
+      "hours": "{{count}} ساعت"
+    },
+    "vulnerabilityCard": {
+      "affectedAssetsTitle": "دارایی‌های تحت تأثیر"
+    },
+    "actionMenu": {
+      "edit": "ویرایش",
+      "cancel": "لغو اسکن",
+      "delete": "حذف"
+    },
+    "status": {
+      "finished": "تمام شده",
+      "running": "در حال اجرا",
+      "initializing": "در حال راه‌اندازی",
+      "failed": "ناموفق",
+      "cancelled": "متوقف شده"
+    },
+    "deleteModal": {
+      "title": "تأیید حذف",
+      "message": "آیا از حذف دائمی اسکن {{scanName}} مطمئن هستید؟ این عملیات قابل بازگشت نیست.",
+      "deleteButton": "حذف اسکن"
+    },
+    "cancelModal": {
+      "title": "تأیید لغو",
+      "message": "آیا از لغو اسکن در حال اجرای {{scanName}} مطمئن هستید؟",
+      "cancelButton": "لغو اسکن",
+      "backButton": "بازگشت"
+    },
+    "createModal": {
+      "title": "شروع زنجیره اسکن جدید",
+      "updateTitle": "به‌روزرسانی زنجیره اسکن",
+      "nameLabel": "نام اسکن / اسم رمز",
+      "namePlaceholder": "مثال: عملیات دامنه تاریک",
+      "assetGroupLabel": "گروه دارایی هدف",
+      "assetGroupPlaceholder": "جستجوی گروه‌های دارایی...",
+      "templatesLabel": "قالب‌های خاص (اختیاری)",
+      "templatesPlaceholder": "جستجوی قالب‌ها...",
+      "tagsLabel": "تگ‌های قالب (اختیاری)",
+      "tagsPlaceholder": "جستجوی تگ‌ها...",
+      "frequencyLabel": "فرکانس اسکن",
+      "frequency": {
+        "none": "هیچکدام",
+        "daily": "روزانه",
+        "weekly": "هفتگی",
+        "monthly": "ماهانه",
+        "custom": "سفارشی"
+      },
+      "repeatOnLabel": "تکرار در",
+      "days": {
+        "S": "ش",
+        "M": "ی",
+        "T": "د",
+        "W": "س",
+        "T": "چ",
+        "F": "پ",
+        "S": "ج"
+      },
+      "startTimeLabel": "زمان شروع",
+      "workerGroupLabel": "انتخاب گروه ورکر (اختیاری)",
+      "workerGroupSubtitle": "یک گروه ورکر خاص را برای اجرای این اسکن انتخاب کنید.",
+      "workerGroupPlaceholder": "جستجوی گروه‌های ورکر...",
+      "abortButton": "لغو",
+      "backButton": "قبلی",
+      "nextButton": "بعدی",
+      "launchButton": "شروع اسکن",
+      "updateButton": "به‌روزرسانی و شروع مجدد",
+      "validation": {
+        "nameRequired": "نام اسکن الزامی است.",
+        "assetGroupRequired": "انتخاب یک گروه دارایی الزامی است."
+      }
+    },
+    "targets": "اهداف",
+    "duration": "مدت زمان",
+    "loadingPage": {
+      "executingScan": "در حال اجرای اسکن...",
+      "analyzingVulnerabilities": "تحلیل آسیب‌پذیری‌ها...",
+      "compilingResults": "تدوین نتایج...",
+      "pleaseWait": "لطفاً منتظر بمانید تا دارایی‌های شما را ایمن کنیم. سیستم کاملاً عملیاتی است.",
+      "statusLabel": "وضعیت:",
+      "analysisComplete": "تحلیل کامل شد! در حال انتقال به گزارش...",
+      "scanFailed": "اسکن ناموفق بود! در حال انتقال به لیست اسکن‌ها...",
+      "scanCancelled": "اسکن لغو شد! در حال انتقال به لیست اسکن‌ها...",
+      "cancelScan": "لغو اسکن",
+      "viewResults": "مشاهده نتایج",
+      "statusTexts": {
+        "initializing": "در حال راه‌اندازی",
+        "running": "در حال اجرا",
+        "finished": "تمام شده",
+        "failed": "ناموفق",
+        "cancelled": "لغو شده"
+      }
+    },
+
+    "common": {
+      "empty": "(خالی)"
+    }
+  }
+}

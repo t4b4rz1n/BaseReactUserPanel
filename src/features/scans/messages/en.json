@@ -1,0 +1,150 @@
+{
+  "scans": {
+    "title": "Scans Dashboard",
+    "subtitle": "Monitor and manage your security scans.",
+    "newScan": "New Scan",
+    "searchPlaceholder": "Search scans by name...",
+    "totalScans": "Total Scans",
+    "runningScans": "Running",
+    "completedScans": "Completed",
+    "scheduledScans": "Scheduled",
+    "noScansFound": "No scans found.",
+    "vulnerabilityDetails": "Vulnerability Details",
+    "selectVulnerability": "Select an issue from the list to analyze its data.",
+    "noVulnerabilitiesFound": "No Vulnerabilities Found",
+    "scanCompletedSuccessfully": "This scan completed without finding any issues.",
+    "backToAssets": "Back to Affected Assets",
+    "affectedAssets": "Affected Assets {{count}}",
+    "firstSeen": "First seen: {{time}}",
+    "host": "Host",
+    "matchedAt": "Matched At",
+    "type": "Type",
+    "matcherStatus": "Matcher Status",
+    "positive": "Positive",
+    "negative": "Negative",
+    "templateId": "Template ID",
+    "templatePath": "Template Path",
+    "tags": "Tags",
+    "cweId": "CWE ID",
+    "author": "Author",
+    "cvss": "CVSS",
+    "reference": "Reference",
+    "extractedResults": "Extracted Results",
+    "httpRequest": "HTTP Request",
+    "httpResponse": "HTTP Response",
+    "curlCommand": "cURL Command",
+    "notAvailable": "Not available.",
+    "status": {
+      "finished": "Finished",
+      "running": "Running",
+      "initializing": "Initializing",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "deleteModal": {
+      "title": "Confirm Deletion",
+      "message": "Are you sure you want to permanently delete the scan \"{{scanName}}\"? This action cannot be undone.",
+      "deleteButton": "Delete Scan"
+    },
+    "cancelModal": {
+      "title": "Confirm Cancellation",
+      "message": "Are you sure you want to cancel the running scan \"{{scanName}}\"?",
+      "cancelButton": "Cancel Scan",
+      "backButton": "Back"
+    },
+    "createModal": {
+      "title": "Initiate New Scan Sequence",
+      "updateTitle": "Update Scan Sequence",
+      "nameLabel": "Scan Name / Codename",
+      "namePlaceholder": "e.g., Operation Dark-Domain",
+      "assetGroupLabel": "Target Asset Group",
+      "assetGroupPlaceholder": "Search asset groups...",
+      "templatesLabel": "Specific Templates (Optional)",
+      "templatesPlaceholder": "Search templates...",
+      "tagsLabel": "Template Tags (Optional)",
+      "tagsPlaceholder": "Search tags...",
+      "frequencyLabel": "Scan Frequency",
+      "frequency": {
+        "none": "None",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "custom": "Custom"
+      },
+      "repeatOnLabel": "Repeat On",
+      "days": {
+        "S": "S",
+        "M": "M",
+        "T": "T",
+        "W": "W",
+        "T": "T",
+        "F": "F",
+        "S": "S"
+      },
+      "startTimeLabel": "Start Time",
+      "workerGroupLabel": "Select Worker Group (Optional)",
+      "workerGroupSubtitle": "Choose a specific group of workers to run this scan.",
+      "workerGroupPlaceholder": "Search worker groups...",
+      "abortButton": "Abort",
+      "backButton": "Back",
+      "nextButton": "Next",
+      "launchButton": "Launch Scan",
+      "updateButton": "Update & Relaunch",
+      "validation": {
+        "nameRequired": "Scan name is required.",
+        "assetGroupRequired": "An asset group must be selected."
+      }
+    },
+    "vulnerabilityCard": {
+      "affectedAssetsTitle": "Affected Assets"
+    },
+    "actionMenu": {
+      "edit": "Edit",
+      "cancel": "Cancel Scan",
+      "delete": "Delete"
+    },
+    "vulnerabilitiesFound": "Vulnerabilities Found",
+    "scanCard": {
+      "targets": "Targets",
+      "duration": "Duration"
+    },
+    "scanListItem": {
+      "duration": "Duration",
+      "lastUpdate": "Last Update"
+    },
+    "time": {
+      "days_ago": "{{count}}d ago",
+      "hours_ago": "{{count}}h ago",
+      "minutes_ago": "{{count}}m ago",
+      "justNow": "Just now",
+      "seconds": "{{count}}s",
+      "minutes": "{{count}}min",
+      "hours": "{{count}}h"
+    },
+    "targets": "Targets",
+    "duration": "Duration",
+    "loadingPage": {
+      "executingScan": "Executing Scan...",
+      "analyzingVulnerabilities": "Analyzing Vulnerabilities...",
+      "compilingResults": "Compiling Results...",
+      "pleaseWait": "Please wait while we secure your assets. System is fully operational.",
+      "statusLabel": "STATUS:",
+      "analysisComplete": "Analysis Complete! Redirecting to report...",
+      "scanFailed": "Scan Failed! Redirecting to scans list...",
+      "scanCancelled": "Scan Cancelled! Redirecting to scans list...",
+      "cancelScan": "Cancel Scan",
+      "viewResults": "View Results",
+      "statusTexts": {
+        "initializing": "INITIALIZING",
+        "running": "RUNNING",
+        "finished": "FINISHED",
+        "failed": "FAILED",
+        "cancelled": "CANCELLED"
+      }
+    },
+
+    "common": {
+      "empty": "(empty)"
+    }
+  }
+}

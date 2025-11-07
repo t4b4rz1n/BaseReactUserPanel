@@ -1,0 +1,120 @@
+{
+  "home": {
+    "hero": {
+      "header": {
+        "title": "داشبورد امنیتی شما"
+      },
+      "body": {
+        "charts": {
+          "vulnsBySeverity": {
+            "title": "آسیب پذیری ها بر اساس شدت",
+            "segments": {
+              "critical": "بحرانی",
+              "high": "بالا",
+              "medium": "متوسط",
+              "low": "پایین"
+            }
+          },
+          "organizationSecurityScore": {
+            "title": "امتیاز امنیتی سازمان",
+            "ratioPrepositional": "از",
+            "timeSpan": {
+              "yesterday": "از دیروز"
+            }
+          },
+          "scanStatus": {
+            "title": "وضعیت اسکن",
+            "categories": {
+              "completed": "انجام شده",
+              "running": "در حال انجام",
+              "failed": "نا موفق",
+              "scheduled": "برنامه ریزی شده"
+            },
+            "tooltipLabel": "اسکن ها"
+          },
+          "assetsByType": {
+            "title": "دارایی ها بر اساس نوع",
+            "categories": {
+              "ip": "آیپی",
+              "domain": "دامنه",
+              "cidr": "CIDR"
+            },
+            "tooltipLabel": "دارایی ها"
+          },
+          "commonPortsStatus": {
+            "title": "وضعیت پورت های متداول",
+            "categories": {
+              "open": "باز",
+              "filtered": "فیلتر شده",
+              "closed": "بسته شده"
+            }
+          },
+          "newAssetsDiscoveryTrend": {
+            "title": "روند کشف دارایی های جدید"
+          },
+          "newVulnsDiscoveryTrend": {
+            "title": "روند کشف آسیب پذیری های جدید"
+          }
+        },
+        "recentChangesFeed": {
+          "title": "تغییرات اخیر"
+        },
+        "workersStatus": {
+          "title": "وضعیت ورکرها",
+          "status": {
+            "active": "فعال",
+            "inactive": "غیرفعال"
+          }
+        }
+      }
+    },
+    "quickActions": {
+      "title": "دستورالعمل‌های اصلی",
+      "subtitle": "یک ماژول را برای ادامه ماموریت خود انتخاب کنید.",
+      "actions": [
+        {
+          "title": "شروع اسکن جدید",
+          "description": "یک اسکن جامع بر روی دارایی‌های خود آغاز کنید."
+        },
+        {
+          "title": "مدیریت دارایی‌ها",
+          "description": "دارایی‌های خود را مشاهده، سازماندهی و مدیریت کنید."
+        },
+        {
+          "title": "کاوش در تمپلیت‌ها",
+          "description": "از تمپلیت‌های توسعه یافته توسط کامینیتی برای اتوماسیون استفاده کنید."
+        },
+        {
+          "title": "سازماندهی تیم‌ها",
+          "description": "با اعضای تیم خود به طور موثر همکاری کنید."
+        }
+      ],
+      "execute": "اجرا"
+    },
+    "statsDashboard": {
+      "title": "نمای کلی امنیت زنده",
+      "subtitle": "تصویری لحظه‌ای از وضعیت امنیتی تمام دارایی‌های شما.",
+      "totalScans": "کل اسکن‌ها",
+      "runningNow": "در حال اجرا",
+      "completed": "تکمیل شده",
+      "scheduled": "زمان‌بندی شده",
+      "breakdownTitle": "تفکیک آسیب‌پذیری‌ها",
+      "chartValue": "مقدار",
+      "chartLabels": {
+        "critical": "بحرانی",
+        "high": "بالا",
+        "medium": "متوسط",
+        "low": "پایین",
+        "info": "اطلاعاتی"
+      }
+    },
+    "worldMap": {
+      "title": "توزیع جهانی ورکرها",
+      "description": "بگذارید ورکرها از سراسر دنیا اسکن ها را با بیشترین سرعت انجام دهند",
+      "tooltip": "{{count}} ورکر",
+      "tooltipWithCountry": "ورکر {{count}} :{{countryName}} ",
+      "deployedCountries": "کشورهای دارای ورکر",
+      "noData": "داده‌ای برای نمایش وجود ندارد."
+    }
+  }
+}

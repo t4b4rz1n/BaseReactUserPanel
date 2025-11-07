@@ -1,0 +1,66 @@
+{
+  "templates": {
+    "documentTitle": "Template Editor | Tabarzin",
+    "sidebar": {
+      "myTemplates": "My Templates",
+      "publicTemplates": "Public Templates",
+      "new": "New Template",
+      "newBlank": "New Blank Template",
+      "newInfo": "Create a new, empty template file to start from scratch.",
+      "copyCurrent": "Copy from Current Tab",
+      "copyCurrentInfo": "Create a new template in 'My Templates' based on the one currently open in the editor.",
+      "uploadFile": "Upload from File",
+      "upload": "Upload",
+      "filters": "Filters",
+      "searchByName": "Search by name...",
+      "searchByTags": "Search by tags...",
+      "nameFilter": "Name",
+      "tagsFilter": "Tags",
+      "clearAll": "Clear All",
+      "noPrivateTemplates": "No private templates.",
+      "noPublicTemplates": "No public templates found."
+    },
+    "editor": {
+      "target": "Target",
+      "targetList": "Target List",
+      "targetPlaceholder": "example.com",
+      "targetListPlaceholder": "Paste a list or enter URLs...",
+      "share": "Share",
+      "scanNow": "Scan Now",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "unsaved": "Unsaved",
+      "copyToMyTemplates": "Copy to My Templates",
+      "copying": "Copying...",
+      "copied": "Copied"
+    },
+    "deleteDialog": {
+      "title": "Delete Template",
+      "confirmation": "Are you sure you want to delete this template?",
+      "message": "You are about to permanently delete <1>{{templateName}}</1>.",
+      "warning": "This action cannot be undone.",
+      "cancel": "Cancel",
+      "delete": "Delete"
+    },
+    "placeholder": {
+      "title": "Template Editor",
+      "line1": "Select a template to view its content...",
+      "line2": "Or create a new one to start your work.",
+      "line3": "Automate your security testing."
+    },
+    "errors": {
+      "folderLoadError": "Error loading folder \"{{folderName}}\"!",
+      "loadingError": "Loading error",
+      "retry": "Retry"
+    },
+    "unsavedChangesModal": {
+      "title": "Unsaved Changes",
+      "header": "You have unsaved changes.",
+      "message": "Do you want to save your changes before closing?",
+      "cancel": "Cancel",
+      "discard": "Don't Save",
+      "save": "Save",
+      "readOnlyInfo": "Cannot save read-only public templates. 'Don't Save' to close."
+    }
+  }
+}

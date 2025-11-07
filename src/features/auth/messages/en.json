@@ -1,0 +1,73 @@
+{
+  "signIn": {
+    "title": "Sign in to Tabarzin Platform",
+    "subtitle": "Detect vulnerabilities that matter most.",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "Username",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "signInButton": "Sign In",
+    "signUpText": "Don't have an account?",
+    "signUpLink": "Sign up",
+    "orDivider": "or",
+    "githubMethod": "Continue with GitHub",
+    "validation": {
+      "usernameRequired": "Username is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 6 characters"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password",
+      "networkError": "Network error. Please try again.",
+      "unknownError": "An unknown error occurred. Please try again.",
+      "githubLoginFailed": "GitHub login failed",
+      "githubEndpointFailed": "Failed to get GitHub login URL"
+    }
+  },
+  "signUp": {
+    "title": "Create your account",
+    "subtitle": "Start your free trial.",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "Username",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Email address",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm password",
+    "signUpButton": "Create Account",
+    "signInText": "Already have an account?",
+    "signInLink": "Sign in",
+    "githubMethod": "Sign up with GitHub",
+    "validation": {
+      "usernameRequired": "Username is required",
+      "usernameMinLength": "Username must be at least 3 characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsMustMatch": "Passwords must match"
+    },
+    "errors": {
+      "registrationFailed": "Registration failed. Please try again.",
+      "emailExists": "An account with this email already exists",
+      "networkError": "Network error. Please try again.",
+      "unknownError": "An unknown error occurred. Please try again.",
+      "githubLoginFailed": "GitHub login failed",
+      "githubEndpointFailed": "Failed to get GitHub login URL"
+    },
+    "success": {
+      "registrationSuccess": "Registration successful!"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "redirecting": "Redirecting...",
+    "or": "or"
+  }
+}

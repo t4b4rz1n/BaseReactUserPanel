@@ -1,0 +1,398 @@
+{
+  "title": "Assets Dashboard",
+  "subtitle": "Manage and monitor your security assets.",
+  "assetGroups": {
+    "title": "Asset Groups",
+    "subtitle": "Add Assets for scanning. Select an Asset Group to view all Assets in that group, or check out Inventory for a full Asset list.",
+    "createGroup": "Create Group",
+    "searchPlaceholder": "Search groups by name or domain...",
+    "noGroupsFound": "No asset groups found.",
+    "createNew": "Create your first asset group to get started."
+  },
+  "inventory": {
+    "title": "Assets Inventory",
+    "subtitle": "Browse all assets across your organization.",
+    "searchPlaceholder": "Search assets...",
+    "noAssetsFound": "No assets found.",
+    "totalAssets": "Total Assets"
+  },
+  "deleteAssetModal": {
+    "title": "Delete Asset",
+    "message": "Are you sure you want to delete the asset {{assetHost}}? This action cannot be undone.",
+    "deleteButton": "Delete Asset",
+    "cancelButton": "Cancel"
+  },
+  "deleteAssetGroupModal": {
+    "title": "Are you sure?",
+    "messageSingle": "You are about to delete the asset group:",
+    "messageMultiple": "You are about to delete {{count}} asset groups:",
+    "description": "This action is irreversible and will delete all associated assets and data.",
+    "confirmButton": "Confirm Delete",
+    "cancelButton": "Cancel",
+    "deleting": "Deleting..."
+  },
+  "bulkScanModal": {
+    "title": "Bulk Scan {{count}} Asset Groups",
+    "titleAssets": "Bulk Scan {{count}} Assets",
+    "description": "Configure and launch a new scan on all selected asset groups.",
+    "descriptionAssets": "Configure and launch a new scan on {{count}} selected assets.",
+    "nameLabel": "Scan Name",
+    "namePlaceholder": "e.g., Q3 Security Audit",
+    "templatesLabel": "Templates (Optional)",
+    "templatesPlaceholder": "Search for templates",
+    "tagsLabel": "Template Tags (Optional)",
+    "tagsPlaceholder": "Search for tags",
+    "startScan": "Start Scan",
+    "cancel": "Cancel"
+  },
+  "assetTable": {
+    "hostUrl": "Host/URL",
+    "hostPort": "Host / Port",
+    "ipAddresses": "IP Addresses",
+    "ipAddress": "IP Address",
+    "status": "Status",
+    "port": "Port",
+    "cname": "CNAME",
+    "cnames": "CNAMEs",
+    "technologies": "Technologies",
+    "updated": "Updated",
+    "lastUpdated": "Last Updated",
+    "title": "Title",
+    "contentLength": "Content-Length",
+    "actions": "Actions"
+  },
+  "assetList": {
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "ipAddresses": "IP Addresses",
+    "technologies": "Technologies",
+    "lastSeen": "Last Seen",
+    "ports": "Ports",
+    "status": "Status"
+  },
+  "assetCard": {
+    "copyHost": "Copy host",
+    "openInBrowser": "Open in browser",
+    "delete": "Delete",
+    "ipAddresses": "IP Addresses",
+    "technologies": "Technologies",
+    "lastSeen": "Last Seen",
+    "ports": "Ports",
+    "updated": "Updated:",
+    "created": "Created:"
+  },
+  "assetDetails": {
+    "ports": "Ports",
+    "updated": "Updated:",
+    "created": "Created:",
+    "group": "Group",
+    "historyID": "History ID",
+    "contentLength": "Content Length:",
+    "ipAddresses": "IP Addresses",
+    "technologies": "Technologies",
+    "status": "Status",
+    "tabs": {
+      "Overview": "Overview",
+      "crawl": "Crawl",
+      "Vulnerabilities": "Vulnerabilities",
+      "Exposures": "Exposures",
+      "Technologies": "Technologies",
+      "Changelogs": "Changelogs"
+    },
+    "title": "Title",
+    "ip": "IP",
+    "technology": "Technology",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "open": "Open",
+    "inProgress": "In Progress",
+    "fixed": "Fixed",
+    "openPort": "Open Port",
+    "sensitiveFile": "Sensitive File",
+    "publicAdminPanel": "Public Admin Panel",
+    "scannedCountTitle": "Scanned Count",
+    "networkInformation": "Network Information",
+    "httpResponse": "HTTP Response",
+    "statusCode": "Status Code",
+    "contentType": "Content Type",
+    "server": "Server",
+    "cacheControl": "Cache Control",
+    "date": "Date",
+    "severity": "Severity",
+    "type": "type"
+  },
+  "assetGroupCard": {
+    "assets": "assets",
+    "lastUpdated": "Last Updated",
+    "notScanned": "Not Scanned",
+    "finished": "Finished",
+    "scanning": "Scanning",
+    "duration": "Duration",
+    "status": "Status",
+    "scanGroup": "Scan Group",
+    "editGroup": "Edit Group",
+    "cancelScan": "Cancel Scan",
+    "rediscoverAssets": "Re-discover Assets",
+    "exportAssets": "Export Assets",
+    "exportAsJson": "Export as JSON",
+    "exportAsCsv": "Export as CSV",
+    "deleteGroup": "Delete Group",
+    "statusTypes": {
+      "running": "Running",
+      "finished": "Finished",
+      "failed": "Failed",
+      "initializing": "Initializing",
+      "cancelled": "Cancelled"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "rediscover": "Re-Discover",
+      "scan": "Start Scan",
+      "export": "Export"
+    }
+  },
+  "createAssetGroup": {
+    "title": "Create Asset Group",
+    "updateTitle": "Update Asset Group",
+    "nameLabel": "Asset Group Name",
+    "namePlaceholder": "e.g., Production Web Servers",
+    "domainsLabel": "Root Domains",
+    "domainsPlaceholder": "example.com, api.example.com",
+    "domainsHelp": "Enter domains, IPs, or CIDR ranges separated by commas",
+    "workerGroupLabel": "Worker Group (Optional)",
+    "workerGroupPlaceholder": "Select worker group...",
+    "createButton": "Create Asset Group",
+    "updateButton": "Update Asset Group",
+    "cancelButton": "Cancel",
+    "validation": {
+      "nameRequired": "Asset group name is required",
+      "domainsRequired": "At least one domain is required"
+    }
+  },
+  "technologies": {
+    "title": "Technologies",
+    "subtitle": "Discover and analyze technologies used across your assets.",
+    "searchPlaceholder": "Search technologies...",
+    "noTechnologiesFound": "No technologies found.",
+    "assetsUsingTech": "{{count}} assets using this technology"
+  },
+  "rediscoverModal": {
+    "title": "Confirm Rediscovery",
+    "message": "Are you sure you want to re-discover all assets for:",
+    "description": "This will initiate a new discovery process, which may take several minutes.",
+    "confirmButton": "Confirm & Start",
+    "cancelButton": "Cancel",
+    "starting": "Starting..."
+  },
+  "notifications": {
+    "assetDeleted": "Asset deleted successfully!",
+    "assetDeleteFailed": "Failed to delete asset.",
+    "assetGroupDeleted": "Asset group deleted successfully!",
+    "assetGroupDeleteFailed": "Failed to delete asset group.",
+    "assetGroupsDeleted": "{{count}} asset groups deleted successfully.",
+    "assetGroupsDeleteFailed": "Failed to delete asset groups.",
+    "bulkScanStarted": "Bulk scan started successfully!",
+    "bulkScanFailed": "Failed to start bulk scan.",
+    "rediscoveryStarted": "Rediscovery started for {{groupName}}!",
+    "rediscoveryFailed": "Failed to start rediscovery."
+  },
+  "toolbar": {
+    "selected": "{{count}} selected",
+    "delete": "Delete",
+    "scan": "Bulk Scan",
+    "export": "Export",
+    "cancel": "Cancel",
+    "description": "Export, scan, or delete all selected items."
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{current}} of {{total}}",
+    "rowsPerPage": "Rows per page"
+  },
+  "filters": {
+    "all": "All",
+    "search": "Search...",
+    "status": "Status",
+    "technology": "Technology",
+    "lastSeen": "Last Seen"
+  },
+  "sorting": {
+    "lastUpdated": "Last Updated",
+    "scannedCount": "Scanned Count",
+    "contentLength": "Content Length",
+    "host": "Host",
+    "port": "Port",
+    "ipAddress": "IP Address",
+    "statusCode": "Status Code",
+    "title": "Title",
+    "cname": "CNAME",
+    "name": "Name",
+    "assetCount": "Asset Count",
+    "duration": "Duration"
+  },
+  "compare": {
+    "exitCompare": "Exit Compare",
+    "compare": "Compare"
+  },
+  "export": {
+    "json": "Export as JSON",
+    "csv": "Export as CSV"
+  },
+  "time": {
+    "days_ago": "{{count}}d ago",
+    "hours_ago": "{{count}}h ago",
+    "minutes_ago": "{{count}}m ago",
+    "justNow": "Just now"
+  },
+  "common": {
+    "noTitleFound": "No title found",
+    "bulkScan": "Bulk Scan",
+    "bulkScanFor": "Bulk Scan for: {{name}}",
+    "yes": "Yes",
+    "no": "No",
+    "na": "N/A",
+    "id": "ID",
+    "host": "Host",
+    "port": "Port",
+    "cname": "CNAME",
+    "isRoot": "Is Root",
+    "root": "Root",
+    "updatedAt": "Updated At",
+    "createdAt": "Created At",
+    "groupName": "Group Name",
+    "groupId": "Group ID",
+    "scannedCount": "Scanned Count",
+    "readMore": "Read More",
+    "readLess": "Read Less",
+    "noDescriptionAvailable": "No description available.",
+    "website": "Website",
+    "empty": "(empty)"
+  },
+  "technologyRow": {
+    "categories": "Categories"
+  },
+
+  "compareAssets": {
+    "title": "Compare Scan Histories",
+    "newAssets": "New Assets",
+    "deletedAssets": "Deleted Assets",
+    "changedAssets": "Changed Assets"
+  },
+  "techChip": {
+    "more": "more"
+  },
+  "techTooltip": {
+    "technologiesUsed": "Technologies Used"
+  },
+  "copyChip": {
+    "copy": "Copy",
+    "copied": "Copied!"
+  },
+  "ipCell": {
+    "ipAddresses": "IP Addresses",
+    "copyAll": "Copy All",
+    "copied": "Copied!"
+  },
+  "historyMenu": {
+    "history": "History",
+    "selectVersion": "SELECT A VERSION",
+    "latestScan": "Latest Scan",
+    "noScanHistory": "No scan history available",
+    "scanDetails": "Scan Details",
+    "duration": "Duration",
+    "newAssets": "New Assets",
+    "viewingLiveData": "Viewing live and up-to-date data.",
+    "switchToLive": "Switch to Live"
+  },
+  "technologiesList": {
+    "noTechnologiesFound": "No Technologies Found",
+    "noTechnologiesDetected": "No technologies have been detected across your assets yet."
+  },
+  "technologyAssetsTable": {
+    "copyTitle": "Copy Title",
+    "noTitle": "No Title"
+  },
+  "viewToggle": {
+    "cards": "Cards",
+    "table": "Table"
+  },
+  "createAssetGroupModal": {
+    "createTitle": "Create New Asset Group",
+    "editTitle": "Edit Asset Group",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "saveChanges": "Save Changes",
+    "createAndDiscover": "Create & Discover",
+    "step1": {
+      "assetGroupName": "Asset Group Name",
+      "assetGroupNameRequired": "Asset Group Name is required.",
+      "assetGroupNamePlaceholder": "Asset group one",
+      "rootDomains": "Root Domains / IPs (one per line)",
+      "rootDomainsRequired": "At least one root domain or IP is required.",
+      "rootDomainsPlaceholder": "e.g.\nexample.com\n8.8.8.8\n192.168.1.0/24",
+      "invalidDomain": "is not a valid domain or IP/CIDR.",
+      "scope": "Scope",
+      "advanced": "Advanced Settings",
+      "portScanLabel": "Port Scan",
+      "portScanTop100": "Top 100 ports",
+      "portScanTop1000": "Top 1000 ports",
+      "portScanCustom": "Custom port range",
+      "customPortsRequired": "Custom ports cannot be empty.",
+      "customPortPlaceholder": "e.g., 80,443,8080-8090",
+      "autoDiscoveryLabel": "Auto Discovery",
+      "autoDiscoveryHelp": "Automatically discover subdomains and related assets",
+      "autoDiscoveryDescription": "Enable automatic asset discovery",
+      "scanFrequencyLabel": "Scan Frequency",
+      "scanFrequencyNone": "None",
+      "scanFrequencyDaily": "Daily",
+      "scanFrequencyWeekly": "Weekly",
+      "scanFrequencyMonthly": "Monthly",
+      "scanFrequencyCustom": "Custom",
+      "customScheduleLabel": "Custom Schedule",
+      "repeatOnLabel": "Repeat On",
+      "startTimeLabel": "Start Time",
+      "weekdaysLabel": "Weekdays",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "mondayShort": "M",
+      "tuesdayShort": "T",
+      "wednesdayShort": "W",
+      "thursdayShort": "T",
+      "fridayShort": "F",
+      "saturdayShort": "S",
+      "sundayShort": "S"
+    },
+    "step2": {
+      "selectWorkerGroup": "Select Worker Group (Optional)",
+      "selectWorkerGroupDescription": "Choose a specific group of workers to run asset discovery.",
+      "searchWorkerGroups": "Search worker groups...",
+      "noWorkerGroups": "No worker groups available",
+      "noWorkerGroupsDescription": "Create worker groups first to assign to this asset group."
+    }
+  },
+  "overview": {
+    "title": "Assets Overview",
+    "totalAssets": "Total Assets",
+    "vulnerable": "Vulnerable Assets",
+    "secure": "Secure Assets",
+    "newlyDiscovered": "Newly Discovered Assets",
+    "pie": "Pie Chart",
+    "bar": "Bar Chart",
+    "area": "Area Chart",
+    "vulnerabilitiesTitle": "Vulnerabilities By Severity",
+    "riskiestTitle": "Top 5 Riskiest Assets",
+    "technologiesTitle": "Technology Landscape",
+    "low": "Low",
+    "medium": "Medium",
+    "info":"Info"
+  }
+}

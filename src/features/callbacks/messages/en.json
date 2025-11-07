@@ -1,0 +1,25 @@
+{
+  "github": {
+    "documentTitle": "Authenticating with GitHub...",
+    "title": "Authenticating with GitHub",
+    "subtitle": "Finalizing your secure login. Please wait a moment."
+  },
+  "license": {
+    "documentTitle": "Verifying License...",
+    "loadingTitle": "Verifying Your License",
+    "loadingMessage": "Please wait while we confirm your purchase details.",
+    "successTitle": "Purchase Verified!",
+    "successMessage": "Your license has been successfully activated. You can now access all premium features."
+  },
+  "verifyToken": {
+    "documentTitle": "Verifying Session...",
+    "title": "Verifying Your Session",
+    "subtitle": "Please wait, we are securely logging you in."
+  },
+  "common": {
+    "errorTitle": "An Error Occurred",
+    "errorMessage": "Could not complete the process. Please try again or contact support.",
+    "backToLogin": "Back to Login",
+    "backToBilling": "Go to Billing"
+  }
+}

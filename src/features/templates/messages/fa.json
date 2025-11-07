@@ -1,0 +1,66 @@
+{
+  "templates": {
+    "documentTitle": "ویرایشگر قالب | تبرزین",
+    "sidebar": {
+      "myTemplates": "قالب‌های من",
+      "publicTemplates": "قالب‌های عمومی",
+      "new": "قالب جدید",
+      "newBlank": "قالب خالی جدید",
+      "newInfo": "یک فایل قالب جدید و خالی برای شروع ایجاد کنید.",
+      "copyCurrent": "کپی از تب فعلی",
+      "copyCurrentInfo": "یک قالب جدید در 'قالب‌های من' بر اساس قالبی که در ویرایشگر باز است ایجاد کنید.",
+      "uploadFile": "آپلود از فایل",
+      "upload": "آپلود",
+      "filters": "فیلترها",
+      "searchByName": "جستجو بر اساس نام...",
+      "searchByTags": "جستجو بر اساس تگ...",
+      "nameFilter": "نام",
+      "tagsFilter": "تگ‌ها",
+      "clearAll": "پاک کردن همه",
+      "noPrivateTemplates": "قالب شخصی وجود ندارد.",
+      "noPublicTemplates": "قالب عمومی یافت نشد."
+    },
+    "editor": {
+      "target": "هدف",
+      "targetList": "لیست اهداف",
+      "targetPlaceholder": "example.com",
+      "targetListPlaceholder": "لیستی از آدرس‌ها را وارد یا جای‌گذاری کنید...",
+      "share": "اشتراک‌گذاری",
+      "scanNow": "شروع اسکن",
+      "saving": "در حال ذخیره...",
+      "saved": "ذخیره شد",
+      "unsaved": "ذخیره نشده",
+      "copyToMyTemplates": "کپی در قالب‌های من",
+      "copying": "در حال کپی...",
+      "copied": "کپی شد"
+    },
+    "deleteDialog": {
+      "title": "حذف قالب",
+      "confirmation": "آیا از حذف این قالب مطمئن هستید؟",
+      "message": "شما در حال حذف دائمی <1>{{templateName}}</1> هستید.",
+      "warning": "این عملیات قابل بازگشت نیست.",
+      "cancel": "انصراف",
+      "delete": "حذف"
+    },
+    "placeholder": {
+      "title": "ویرایشگر قالب",
+      "line1": "یک قالب برای مشاهده محتوای آن انتخاب کنید...",
+      "line2": "یا برای شروع کار یک قالب جدید بسازید.",
+      "line3": "تست امنیت خود را خودکار کنید."
+    },
+    "errors": {
+      "folderLoadError": "خطا در بارگذاری پوشه \"{{folderName}}\"!",
+      "loadingError": "خطا در بارگذاری",
+      "retry": "تلاش مجدد"
+    },
+    "unsavedChangesModal": {
+      "title": "تغییرات ذخیره‌نشده",
+      "header": "شما تغییرات ذخیره‌نشده‌ای دارید.",
+      "message": "آیا می‌خواهید قبل از بستن، تغییرات خود را ذخیره کنید؟",
+      "cancel": "انصراف",
+      "discard": "ذخیره نکن",
+      "save": "ذخیره",
+      "readOnlyInfo": "امکان ذخیره قالب‌های عمومی فقط-خواندنی وجود ندارد. برای بستن، 'ذخیره نکن' را بزنید."
+    }
+  }
+}

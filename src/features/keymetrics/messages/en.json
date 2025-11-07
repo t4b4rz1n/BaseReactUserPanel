@@ -1,0 +1,132 @@
+{
+  "title": "Security Dashboard",
+  "header": {
+    "selectLayout": "Select Layout",
+    "defaultLayout": "Default Layout",
+    "saveAsNew": "Save as New Layout",
+    "update": "Update",
+    "showFilters": "Show Filters",
+    "hideFilters": "Hide Filters",
+    "editLayout": "Edit Layout",
+    "cancelEditing": "Cancel Editing"
+  },
+  "widgetSelector": {
+    "title": "Select Widgets",
+    "securityScore": "security score",
+    "vulnerabilitiesChart": "vulnerabilities chart",
+    "portHeatmap": "port heatmap",
+    "assetsChart": "assets chart",
+    "newVulnerabilitiesTrend": "new vulnerabilities trend",
+    "newAssetsTrend": "new assets trend",
+    "recentChanges": "recent changes",
+    "workerStatus": "worker status"
+  },
+  "widgets": {
+    "securityScore": {
+      "title": "Organization Security Score & Scan Status",
+      "scanStatus": "Scan Status",
+      "completed": "Completed",
+      "running": "Running",
+      "failed": "Failed",
+      "scheduled": "Scheduled",
+      "increase": "increase",
+      "decrease": "decrease",
+      "pts": "pts"
+    },
+    "vulnerabilitiesChart": {
+      "title": "Vulnerabilities by Severity",
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "portHeatmap": {
+      "title": "Common Ports Status",
+      "open": "Open",
+      "filtered": "Filtered",
+      "closed": "Closed",
+      "noPortsMatch": "No ports match the filter."
+    },
+    "assetsChart": {
+      "title": "Assets by Type"
+    },
+    "vulnerabilitiesTrend": {
+      "title": "New Vulnerabilities Trend"
+    },
+    "assetsTrend": {
+      "title": "New Assets Trend"
+    },
+    "recentChanges": {
+      "title": "Recent Changes Feed"
+    },
+    "workerStatus": {
+      "title": "Worker Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "cpuUsage": "CPU Usage",
+      "memoryUsage": "Memory Usage"
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "severity": "Severity",
+    "assetType": "Asset Type",
+    "portStatus": "Port Status",
+    "changeType": "Change Type",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "timeRanges": {
+      "day": "Last 24 hours",
+      "week": "Last 7 days",
+      "month": "Last 30 days"
+    },
+    "severities": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "assetTypes": {
+      "ip": "IP",
+      "domain": "Domain",
+      "cidr": "CIDR"
+    },
+    "portStatuses": {
+      "open": "Open",
+      "filtered": "Filtered",
+      "closed": "Closed"
+    },
+    "changeTypes": {
+      "critical": "Critical",
+      "newAsset": "New Asset",
+      "scan": "Scan"
+    }
+  },
+  "modals": {
+    "saveLayout": {
+      "title": "Save Layout",
+      "placeholder": "Enter layout name...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "label": "Layout Name",
+      "errors": {
+        "empty": "Layout name cannot be empty.",
+        "default": "Cannot name layout 'default'.",
+        "exists": "A layout with this name already exists."
+      }
+    },
+    "updateLayout": {
+      "title": "Update Layout Confirmation",
+      "message": "Update {{name}}?",
+      "update": "Confirm Update",
+      "cancel": "Cancel",
+      "warningTitle": "You are about to overwrite the saved layout:",
+      "warningBody": "The current arrangement and sizes of widgets will replace the saved version. This action cannot be undone directly."
+    }
+  },
+  "snackbar": {
+    "layoutSaved": "Layout {{name}} saved.",
+    "layoutUpdated": "Layout {{name}} updated.",
+    "cannotUpdateDefault": "Cannot update default layout. Save as new."
+  }
+}

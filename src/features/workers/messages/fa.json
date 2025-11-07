@@ -1,0 +1,220 @@
+{
+  "groupsPage": {
+    "title": "گروه‌های ورکر",
+    "subtitle": "شبکه توزیع شده ورکر های خود را مدیریت کنید.",
+    "createGroup": "ایجاد گروه",
+    "searchPlaceholder": "جستجوی گروه‌ها بر اساس نام...",
+    "setupGuide": "راهنمای نصب"
+  },
+  "detailsPage": {
+    "title": "جزئیات ورکر",
+    "subtitle": "مدیریت ورکر های در گروه.",
+    "addWorker": "افزودن ورکر",
+    "goBack": "بازگشت به گروه‌ها",
+    "table": {
+      "name": "نام",
+      "country": "کشور",
+      "ipAddress": "آدرس IP",
+      "lastUpdate": "آخرین بروزرسانی"
+    }
+  },
+  "groupCard": {
+    "workersCount": "{{count}} ورکر",
+    "actions": {
+      "delete": "حذف",
+      "view": "نمایش"
+    },
+    "deletingWorkerGroup": "در حال حذف شدن"
+  },
+  "listItem": {
+    "edit": "ویرایش ورکر",
+    "transfer": "انتقال به گروه",
+    "delete": "حذف ورکر"
+  },
+  "createGroupModal": {
+    "title": "ایجاد گروه ورکر جدید",
+    "nameLabel": "نام گروه",
+    "namePlaceholder": "گروه فوق‌العاده من",
+    "photoLabel": "عکس گروه (اختیاری)",
+    "uploadOrDrop": "یک فایل را آپلود کنید یا بکشید و رها کنید",
+    "fileTypes": "PNG, JPG تا 2 مگابایت",
+    "cancel": "لغو",
+    "create": "ایجاد"
+  },
+  "createWorkerModal": {
+    "createTitle": "ایجاد ورکر جدید",
+    "editTitle": "ویرایش ورکر",
+    "nameLabel": "نام ورکر",
+    "namePlaceholder": "مثال: AWS-Frankfurt-1",
+    "ipAddressLabel": "آدرس IP",
+    "ipAddressPlaceholder": "مثال: 192.168.1.100",
+    "apiKeyGenerated": "کلید API ایجاد شد",
+    "apiKeyWarning": "لطفاً این کلید را ذخیره کنید. دیگر قادر به دیدن آن نخواهید بود.",
+    "done": "انجام شد",
+    "saveChanges": "ذخیره تغییرات"
+  },
+  "deleteGroupModal": {
+    "title": "حذف گروه ورکر",
+    "confirmMessage": "آیا از حذف گروه '{{name}}' مطمئن هستید؟ این عملیات قابل بازگشت نیست.",
+    "delete": "حذف"
+  },
+  "transferWorkerModal": {
+    "title": "انتقال ورکر \"{{name}}\"",
+    "selectGroup": "انتخاب گروه جدید",
+    "loadingGroups": "در حال بارگذاری...",
+    "transfer": "انتقال",
+    "cancel": "لغو",
+    "placeholder": "یک گروه را انتخاب کنید..."
+  },
+  "setupGuideModal": {
+    "title": "راهنمای نصب ورکر خود-میزبان",
+    "dockerTab": "داکر",
+    "linuxTab": "لینوکس/مک",
+    "windowsTab": "ویندوز",
+    "prerequisitesText": "پیش نیاز ها",
+    "docker": {
+      "mainDescription": "برای راه اندازی این پروژه، لطفا مراحل زیر را به ترتیب دنبال کنید:",
+      "footerText": "در صورت بروز هرگونه خطا یا نیاز به تنظیمات اضافی، لطفاً مستندات پروژه را بررسی کرده یا با تیم پشتیبانی فنی تماس بگیرید.",
+      "steps": [
+        {
+          "number": 1,
+          "title": "دانلود و استخراج فایل پروژه",
+          "description": "فایل tabarzin_worker.zip را دانلود کرده و در مکان مورد نظر خود قرار دهید. سپس آن را استخراج کرده و به دایرکتوری آن بروید:",
+          "command": "unzip tabarzin_worker.zip\ncd tabarzin_worker"
+        },
+        {
+          "number": 2,
+          "title": "پیش نیازها",
+          "description": "اطمینان حاصل کنید که Docker و Docker Compose روی سیستم شما نصب شده باشند. اگر این ابزارها نصب نیستند، می توانید آنها را از وب سایت رسمی docker.com نصب کنید."
+        },
+        {
+          "number": 3,
+          "title": "تنظیم کلید API",
+          "description": "فایل docker-compose.yml را با یک ویرایشگر متن باز کرده و مقدار پیش فرض API_KEY را با کلید مشخص خود جایگزین کنید. مثال:",
+          "command": "environment:\n  - API_KEY=your_actual_api_key"
+        },
+        {
+          "number": 4,
+          "title": "اجرای سرویس ها",
+          "description": "پس از اعمال تنظیمات، دستور زیر را برای شروع سرویس ها در پس زمینه اجرا کنید:",
+          "command": "docker-compose up -d"
+        },
+        {
+          "number": 5,
+          "title": "بررسی وضعیت کانتینر",
+          "description": "برای اطمینان از اجرای صحیح سرویس ها، می توانید از دستور زیر استفاده کنید:",
+          "command": "docker ps"
+        },
+        {
+          "number": 6,
+          "title": "توقف سرویس ها (در صورت نیاز)",
+          "description": "در صورت نیاز به توقف و حذف سرویس ها، از دستور زیر استفاده کنید:",
+          "command": "docker-compose down"
+        }
+      ],
+      "downloadButtonText": "دانلود Worker برای داکر"
+    },
+    "linux": {
+      "mainDescription": "Tabarzin Worker یک node در سیستم توضیع شده تبرزین است و مبتنی بر خط فرمان است که سرور مدیریت مرکزی، دریافت وظایف مربوط به امنیت، اجرای آنها با استفاده از مجموعه ای از ابزارهای یکپارچه و گزارش نتایج طراحی شده است. این برنامه به گونه ای ساخته شده است که سبک، همزمان و به راحتی قابل تنظیم باشد.",
+      "prerequisites": [
+        "یک باینری کامپایل شده tabarzin_worker برای لینوکس/مک.",
+        "یک کلید API ارائه شده توسط مدیر سرور مرکزی.",
+        "قالب های Nuclei باید روی سیستم نصب و به روز باشند."
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "نصب و به روز رسانی قالب های Nuclei",
+          "description": "در حالی که باینری ورکر شامل منطق تمام ابزارهای یکپارچه است، Nuclei برای عملکرد به قالب های اسکن خارجی نیاز دارد. شما باید این قالب ها را نصب و به روز نگه دارید.\nبرای انجام این کار، می توانید به طور موقت ابزار رسمی Nuclei را نصب کرده و دستور به روز رسانی آن را اجرا کنید:",
+          "command": "# نصب Nuclei (اگر از قبل موجود نیست)\ngo install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest\n\n# دانلود یا به روز رسانی قالب ها به مکان پیش فرض\nnuclei -update-templates"
+        },
+        {
+          "number": 2,
+          "title": "آماده سازی باینری ورکر",
+          "description": "باینری tabarzin_worker را در یک دایرکتوری دلخواه قرار دهید و آن را قابل اجرا کنید:",
+          "command": "chmod +x tabarzin_worker"
+        },
+        {
+          "number": 3,
+          "title": "پیکربندی",
+          "description": "ورکر را می توان به دو روش پیکربندی کرد، که پرچم های خط فرمان بر متغیرهای محیطی اولویت دارند. کلید API تنها پارامتر اجباری است.",
+          "command": "پارامتر              پرچم CLI                متغیر محیطی    مقدار پیش فرض\n---------              --------                --------------------    -------------\nکلید API                --api-key               API_KEY                 هیچ (الزامی)\nفاصله زمانی وظیفه      --task-interval         TASK_INTERVAL           15\nآدرس بازیابی           --retrieve-url          RETRIVE_POST_URL        https://api.tabarzin.com/api/v1/worker/get-available-tasks/\nآدرس نتیجه             --result-url            RESULT_POST_URL         https://api.tabarzin.com/api/v1/worker/get-task-result/\nحداکثر همزمانی        --max-concurrency       MAX_CONCURRENCY         5\nوقفه Wappalyzer    --wappalyzer-timeout    WAPPALYZER_TIMEOUT      5\nوقفه Naabu          --naabu-timeout         NAABU_TIMEOUT           0\nوقفه Httpx          --httpx-timeout         HTTPX_TIMEOUT           5"
+        },
+        {
+          "number": 4,
+          "title": "استفاده",
+          "description": "برای اجرای دستورات زیر به دایرکتوری حاوی باینری در ترمینال خود بروید."
+        },
+        {
+          "number": 5,
+          "title": "مثال ۱: راه اندازی حداقلی",
+          "description": "ورکر را با استفاده از کلید API مورد نیاز و تنظیمات پیش فرض راه اندازی می کند.",
+          "command": "./tabarzin_worker --api-key YOUR_API_KEY_HERE"
+        },
+        {
+          "number": 6,
+          "title": "مثال ۲: راه اندازی پیشرفته با پرچم ها",
+          "description": "ورکر را با فاصله زمانی وظیفه سفارشی و محدودیت همزمانی بالاتر راه اندازی می کند.",
+          "command": "./tabarzin_worker --api-key YOUR_API_KEY_HERE --task-interval 30 --max-concurrency 10"
+        }
+      ],
+      "downloadButtonText": "دانلود Worker برای لینوکس/مک"
+    },
+    "windows": {
+      "mainDescription": "Tabarzin Worker یک node در سیستم توضیع شده تبرزین است و مبتنی بر خط فرمان است که برای اتصال به یک سرور مدیریت مرکزی، دریافت وظایف مربوط به امنیت، اجرای آنها با استفاده از مجموعه ای از ابزارهای یکپارچه و گزارش نتایج طراحی شده است. این برنامه به گونه ای ساخته شده است که سبک، همزمان و به راحتی قابل تنظیم باشد.",
+      "prerequisites": [
+        "باینری tabarzin_worker.exe.",
+        "یک کلید API ارائه شده توسط مدیر سرور مرکزی.",
+        "قالب های Nuclei باید روی سیستم نصب و به روز باشند."
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "نصب و به روز رسانی قالب های Nuclei",
+          "description": "در حالی که باینری ورکر شامل منطق تمام ابزارهای یکپارچه است، Nuclei برای عملکرد به قالب های اسکن خارجی نیاز دارد. شما باید این قالب ها را نصب و به روز نگه دارید.\nبرای انجام این کار، می توانید به طور موقت ابزار رسمی Nuclei را نصب کرده و دستور به روز رسانی آن را از PowerShell یا CMD اجرا کنید.",
+          "command": "# نصب Nuclei (اگر از قبل موجود نیست) از طریق Go\ngo install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest\n\n# دانلود یا به روز رسانی قالب ها به مکان پیش فرض\nnuclei -update-templates"
+        },
+        {
+          "number": 2,
+          "title": "آماده سازی باینری ورکر",
+          "description": "باینری tabarzin_worker.exe را در یک دایرکتوری دلخواه قرار دهید. به مجوز خاصی نیاز نیست."
+        },
+        {
+          "number": 3,
+          "title": "پیکربندی",
+          "description": "ورکر را می توان به دو روش پیکربندی کرد، که پرچم های خط فرمان بر متغیرهای محیطی اولویت دارند. کلید API تنها پارامتر اجباری است.",
+          "command": "پارامتر              پرچم CLI                متغیر محیطی    مقدار پیش فرض\n---------              --------                --------------------    -------------\nکلید API                --api-key               API_KEY                 هیچ (الزامی)\nفاصله زمانی وظیفه      --task-interval         TASK_INTERVAL           15\nآدرس بازیابی           --retrieve-url          RETRIVE_POST_URL        https://api.tabarzin.com/api/v1/worker/get-available-tasks/\nآدرس نتیجه             --result-url            RESULT_POST_URL         https://api.tabarzin.com/api/v1/worker/get-task-result/\nحداکثر همزمانی        --max-concurrency       MAX_CONCURRENCY         5\nوقفه Wappalyzer    --wappalyzer-timeout    WAPPALYZER_TIMEOUT      5\nوقفه Naabu          --naabu-timeout         NAABU_TIMEOUT           0\nوقفه Httpx          --httpx-timeout         HTTPX_TIMEOUT           5"
+        },
+        {
+          "number": 4,
+          "title": "استفاده",
+          "description": "برای اجرای دستورات زیر به دایرکتوری حاوی باینری در PowerShell یا CMD بروید."
+        },
+        {
+          "number": 5,
+          "title": "مثال ۱: راه اندازی حداقلی",
+          "description": "ورکر را با استفاده از کلید API مورد نیاز و تنظیمات پیش فرض راه اندازی می کند.",
+          "command": ".\\tabarzin_worker.exe --api-key YOUR_API_KEY_HERE"
+        },
+        {
+          "number": 6,
+          "title": "مثال ۲: راه اندازی پیشرفته با پرچم ها",
+          "description": "ورکر را با فاصله زمانی وظیفه سفارشی و محدودیت همزمانی بالاتر راه اندازی می کند.",
+          "command": ".\\tabarzin_worker.exe --api-key YOUR_API_KEY_HERE --task-interval 30 --max-concurrency 10"
+        }
+      ],
+      "downloadButtonText": "دانلود Worker برای ویندوز"
+    }
+  },
+  "groupList": {
+    "emptyList": {
+      "title": "گروه ورکری پیدا نشد.",
+      "subTitle": "یک گروه ورکر بسازید و همین الان شروع کنید!"
+    }
+  },
+  "workerList": {
+    "emptyList": {
+      "title": "این گروه هنوز ورکری ندارد."
+    }
+  }
+}

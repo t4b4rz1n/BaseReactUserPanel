@@ -1,0 +1,124 @@
+{
+  "home": {
+    "hero": {
+      "header": {
+        "title": "Security Dashboard"
+      },
+      "body": {
+        "charts": {
+          "vulnsBySeverity": {
+            "title": "Vulnerabilities By Severity",
+            "segments": {
+              "critical": "Critical",
+              "high": "High",
+              "medium": "Medium",
+              "low": "Low"
+            }
+          },
+          "organizationSecurityScore": {
+            "title": "Organization Security Score",
+            "ratioPrepositional": "out of",
+            "timeSpan": {
+              "yesterday": "from yesterday"
+            }
+          },
+          "scanStatus": {
+            "title": "Scan Status",
+            "categories": {
+              "completed": "Completed",
+              "running": "Running",
+              "failed": "Failed",
+              "scheduled": "Scheduled"
+            },
+            "tooltipLabel": "Scans"
+          },
+          "assetsByType": {
+            "title": "Assets By Type",
+            "categories": {
+              "ip": "IP",
+              "domain": "Domain",
+              "cidr": "CIDR"
+            },
+            "tooltipLabel": "Assets"
+          },
+          "commonPortsStatus": {
+            "title": "Common Ports Status",
+            "categories": {
+              "open": "Open",
+              "filtered": "Filtered",
+              "closed": "Closed"
+            }
+          },
+          "newAssetsDiscoveryTrend": {
+            "title": "New Assets Discovery Trend"
+          },
+          "newVulnsDiscoveryTrend": {
+            "title": "New Vulnerabilities Discovery Trend"
+          }
+        },
+        "recentChangesFeed": {
+          "title": "Recent Changes"
+        },
+        "workersStatus": {
+          "title": "Workers Status",
+          "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+          }
+        }
+      }
+    },
+    "quickActions": {
+      "title": "Core Directives",
+      "subtitle": "Select a module to proceed with your mission.",
+      "actions": [
+        {
+          "title": "Launch New Scan",
+          "description": "Initiate a comprehensive scan on your assets.",
+          "link": "/scans"
+        },
+        {
+          "title": "Manage Assets",
+          "description": "View, organize, and manage your digital footprint.",
+          "link": "/assets"
+        },
+        {
+          "title": "Explore Templates",
+          "description": "Leverage community-driven templates for automation.",
+          "link": "/templates"
+        },
+        {
+          "title": "Organize Teams",
+          "description": "Collaborate with your team members effectively.",
+          "link": "/settings/teams"
+        }
+      ],
+      "execute": "Execute"
+    },
+    "statsDashboard": {
+      "title": "Live Security Overview",
+      "subtitle": "Real-time snapshot of your security posture across all assets.",
+      "totalScans": "Total Scans",
+      "runningNow": "Running Now",
+      "completed": "Completed",
+      "scheduled": "Scheduled",
+      "breakdownTitle": "Vulnerability Breakdown",
+      "chartValue": "value",
+      "chartLabels": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low",
+        "info": "Info"
+      }
+    },
+    "worldMap": {
+      "title": "Global Worker Distribution",
+      "description": "Let workers from across the world do scans for maximum speed possible",
+      "tooltip": "{{count}} worker(s)",
+      "tooltipWithCountry": "{{countryName}}: {{count}} worker(s)",
+      "deployedCountries": "Worker-Deployed Countries",
+      "noData": "No worker data available to display."
+    }
+  }
+}

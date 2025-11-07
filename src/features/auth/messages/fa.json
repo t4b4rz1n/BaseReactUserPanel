@@ -1,0 +1,78 @@
+{
+  "signIn": {
+    "title": "وارد پلتفرم تبرزین شوید",
+    "subtitle": "آسیب پذیری هایی را که مهمتر از همه هستند تشخیص دهید.",
+    "usernameLabel": "نام کاربری",
+    "usernamePlaceholder": "نام کاربری",
+    "emailLabel": "ایمیل",
+    "emailPlaceholder": "ایمیل خود را وارد کنید",
+    "passwordLabel": "رمز عبور",
+    "passwordPlaceholder": "رمز عبور خود را وارد کنید",
+    "forgotPassword": "رمز عبور را فراموش کرده‌اید؟",
+    "signInButton": "ورود",
+    "signUpText": "حساب کاربری ندارید؟",
+    "signUpLink": "ثبت نام",
+    "orDivider": "یا",
+    "githubMethod": "ادامه با گیت‌هاب",
+    "validation": {
+      "usernameRequired": "نام کاربری الزامی است",
+      "emailRequired": "ایمیل الزامی است",
+      "emailInvalid": "لطفاً یک آدرس ایمیل معتبر وارد کنید",
+      "passwordRequired": "رمز عبور الزامی است",
+      "passwordMinLength": "رمز عبور باید حداقل ۶ کاراکتر باشد"
+    },
+    "errors": {
+      "invalidCredentials": "ایمیل یا رمز عبور نامعتبر",
+      "networkError": "خطای شبکه. لطفاً دوباره تلاش کنید.",
+      "unknownError": "خطای نامشخصی رخ داده است. لطفاً دوباره تلاش کنید.",
+      "githubLoginFailed": "ورود با گیت‌هاب ناموفق بود",
+      "githubEndpointFailed": "دریافت آدرس ورود گیت‌هاب ناموفق بود"
+    }
+  },
+  "signUp": {
+    "title": "حساب کاربری خود را ایجاد کنید",
+    "subtitle": "شروع دوره آزمایشی رایگان",
+    "usernameLabel": "نام کاربری",
+    "usernamePlaceholder": "نام کاربری",
+    "firstNameLabel": "نام",
+    "firstNamePlaceholder": "نام خود را وارد کنید",
+    "lastNameLabel": "نام خانوادگی",
+    "lastNamePlaceholder": "نام خانوادگی خود را وارد کنید",
+    "emailLabel": "ایمیل",
+    "emailPlaceholder": "آدرس ایمیل",
+    "passwordLabel": "رمز عبور",
+    "passwordPlaceholder": "رمز عبور",
+    "confirmPasswordLabel": "تأیید رمز عبور",
+    "confirmPasswordPlaceholder": "تأیید رمز عبور",
+    "signUpButton": "ایجاد حساب",
+    "signInText": "از قبل حساب کاربری دارید؟",
+    "signInLink": "ورود",
+    "githubMethod": "ثبت نام با گیت‌هاب",
+    "validation": {
+      "usernameRequired": "نام کاربری الزامی است",
+      "usernameMinLength": "نام کاربری باید حداقل ۳ کاراکتر باشد",
+      "emailRequired": "ایمیل الزامی است",
+      "emailInvalid": "لطفاً یک آدرس ایمیل معتبر وارد کنید",
+      "passwordRequired": "رمز عبور الزامی است",
+      "passwordMinLength": "رمز عبور باید حداقل ۶ کاراکتر باشد",
+      "confirmPasswordRequired": "لطفاً رمز عبور خود را تأیید کنید",
+      "passwordsMustMatch": "رمزهای عبور باید یکسان باشند"
+    },
+    "errors": {
+      "registrationFailed": "ثبت نام ناموفق بود. لطفاً دوباره تلاش کنید.",
+      "emailExists": "حسابی با این ایمیل از قبل وجود دارد",
+      "networkError": "خطای شبکه. لطفاً دوباره تلاش کنید.",
+      "unknownError": "خطای نامشخصی رخ داده است. لطفاً دوباره تلاش کنید.",
+      "githubLoginFailed": "ورود با گیت‌هاب ناموفق بود",
+      "githubEndpointFailed": "دریافت آدرس ورود گیت‌هاب ناموفق بود"
+    },
+    "success": {
+      "registrationSuccess": "ثبت نام با موفقیت انجام شد!"
+    }
+  },
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "redirecting": "در حال انتقال...",
+    "or": "یا"
+  }
+}
