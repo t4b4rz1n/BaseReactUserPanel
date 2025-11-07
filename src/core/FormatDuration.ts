@@ -4,11 +4,6 @@ type TimeUnit = {
   divisor: number;
 };
 
-const translations = {
-  en: { h: "h", min: "min", s: "s" },
-  fa: { h: "ساعت", min: "دقیقه", s: "ثانیه" },
-};
-
 const timeUnits: TimeUnit[] = [
   { key: "h", threshold: 3600, divisor: 3600 },
   { key: "min", threshold: 60, divisor: 60 },
@@ -18,8 +13,6 @@ const timeUnits: TimeUnit[] = [
 const TIME_PATTERN = /^\d{2}:\d{2}:\d{2}(\.\d+)?$/;
 
 export const FormatDuration = (duration?: string | null): string => {
-  const lang = (localStorage.getItem("lang") || "en") as "en" | "fa";
-
   try {
     if (!duration || !TIME_PATTERN.test(duration)) {
       return "--";
@@ -37,11 +30,9 @@ export const FormatDuration = (duration?: string | null): string => {
       timeUnits[timeUnits.length - 1];
 
     const value = Math.floor(totalSeconds / unit.divisor);
-    const unitString = translations[lang][unit.key];
 
-    return lang === "fa" ? `${value} ${unitString}` : `${value}${unitString}`;
+    return `${value}${unit.key}`;
   } catch (error) {
-    const fallbackUnit = translations[lang].s;
-    return lang === "fa" ? `0 ${fallbackUnit}` : `0${fallbackUnit}`;
+    return "0s";
   }
 };
