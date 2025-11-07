@@ -1,17 +1,15 @@
+import { ApiService } from "../../../core/api/apiService";
 import {
-  GitHubGetEndpointResponse,
   LoginRequest,
   LoginResponse,
   RegisterRequest,
   type User,
 } from "../types/auth.types";
-import { ApiService } from "../../../core/api/apiService";
 const RESOURCE = "auth";
 
 const AUTH_API_ENDPOINTS = {
   LOGIN: `${RESOURCE}/login/`,
   REGISTER: `${RESOURCE}/register/`,
-  GITHUB_ENDPOINT: `${RESOURCE}/github/get-endpoint/`,
   VERIFY_TOKEN: `/token/verify/`,
 };
 
@@ -64,21 +62,9 @@ export const useAuthApi = () => {
     }
   };
 
-  const getGithubEndpoint = async (): Promise<GitHubGetEndpointResponse> => {
-    try {
-      const response = await ApiService.get<GitHubGetEndpointResponse>(
-        AUTH_API_ENDPOINTS.GITHUB_ENDPOINT
-      );
-      return response.data;
-    } catch (error) {
-      throw new Error("Failed to get GitHub login URL");
-    }
-  };
-
   return {
     loginRequest,
     registerRequest,
     verifyToken,
-    getGithubEndpoint,
   };
 };

@@ -1,19 +1,18 @@
-import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import {
-  Lock,
   AlertTriangle,
-  User,
-  Mail,
   CheckCircle2,
   Eye,
   EyeOff,
+  Lock,
+  Mail,
+  User,
 } from "lucide-react";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { useRegister } from "../hooks/register.hooks";
-import { GitHubLoginButton } from ".";
 
 interface RegisterFormInputs {
   username: string;
@@ -24,7 +23,6 @@ interface RegisterFormInputs {
 
 const RegisterForm: React.FC = () => {
   const { t } = useTranslation("auth", { keyPrefix: "signUp" });
-  const { t: tCommon } = useTranslation("auth", { keyPrefix: "common" });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [githubError, setGithubError] = useState<string | null>(null);
@@ -51,10 +49,6 @@ const RegisterForm: React.FC = () => {
     });
   };
 
-  const handleGithubError = (error: string) => {
-    setGithubError(error);
-  };
-
   const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
   const toggleConfirmPasswordVisibility = () =>
     setShowConfirmPassword((prev) => !prev);
@@ -66,20 +60,6 @@ const RegisterForm: React.FC = () => {
       transition={{ delay: 0.2, duration: 0.5 }}
       className="space-y-6 text-center max-w-sm mx-auto"
     >
-      <div className="space-y-4">
-        <GitHubLoginButton
-          loading={isPending || isSubmitting}
-          onError={handleGithubError}
-          context="signUp"
-        />
-
-        <div className="flex items-center gap-4">
-          <div className="h-px bg-white/10 flex-1" />
-          <span className="text-white/40 text-sm">{tCommon("or")}</span>
-          <div className="h-px bg-white/10 flex-1" />
-        </div>
-      </div>
-
       {/* Success Message */}
       {isSuccess && (
         <motion.div

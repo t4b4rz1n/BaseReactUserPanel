@@ -28,7 +28,3 @@ export interface RegisterRequest {
   password1: string;
   password2: string;
 }
-
-export interface GitHubGetEndpointResponse {
-  url: string;
-}

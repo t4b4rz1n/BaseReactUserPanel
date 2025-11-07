@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useEffect } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 
 interface CanvasRevealEffectProps {
   animationSpeed?: number;

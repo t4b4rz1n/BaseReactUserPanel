@@ -1,11 +1,10 @@
-import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { AlertTriangle, Lock, User } from "lucide-react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Lock, AlertTriangle, User } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLogin } from "../hooks/login.hooks";
-import { GitHubLoginButton } from ".";
 
 interface LoginFormInputs {
   username: string;
@@ -14,7 +13,6 @@ interface LoginFormInputs {
 
 const LoginForm: React.FC = () => {
   const { t } = useTranslation("auth", { keyPrefix: "signIn" });
-  const { t: tCommon } = useTranslation("auth", { keyPrefix: "common" });
   const [githubError, setGithubError] = useState<string | null>(null);
 
   const {
@@ -31,10 +29,6 @@ const LoginForm: React.FC = () => {
     login({ username: data.username, password: data.password });
   };
 
-  const handleGithubError = (error: string) => {
-    setGithubError(error);
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -42,20 +36,6 @@ const LoginForm: React.FC = () => {
       transition={{ delay: 0.2, duration: 0.5 }}
       className="space-y-6 text-center max-w-sm mx-auto"
     >
-      <div className="space-y-4">
-        <GitHubLoginButton
-          loading={isPending || isSubmitting}
-          onError={handleGithubError}
-          context="signIn"
-        />
-
-        <div className="flex items-center gap-4">
-          <div className="h-px bg-white/10 flex-1" />
-          <span className="text-white/40 text-sm">{tCommon("or")}</span>
-          <div className="h-px bg-white/10 flex-1" />
-        </div>
-      </div>
-
       {/* Unified Error Display */}
       {(githubError || error) && (
         <motion.div
