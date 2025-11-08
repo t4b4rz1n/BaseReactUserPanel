@@ -4,7 +4,7 @@ import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 import { CanvasRevealEffect, LoginForm } from "../components";
 
 const LoginPage: React.FC = () => {
-  useDocumentTitle("Login | Tabarzin");
+  useDocumentTitle("Login | base user panel");
 
   return (
     <div className="flex w-full flex-col min-h-screen bg-black relative">

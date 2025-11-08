@@ -4,7 +4,7 @@ import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 import { CanvasRevealEffect, RegisterForm } from "../components";
 
 const RegisterPage: React.FC = () => {
-  useDocumentTitle("Register | Tabarzin");
+  useDocumentTitle("Register | base user panel");
   return (
     <div className="flex w-full flex-col min-h-screen bg-black relative">
       {/* Canvas Background */}
