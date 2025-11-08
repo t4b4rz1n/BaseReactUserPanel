@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useRegister } from "../hooks/register.hooks";
 
@@ -22,7 +21,6 @@ interface RegisterFormInputs {
 }
 
 const RegisterForm: React.FC = () => {
-  const { t } = useTranslation("auth", { keyPrefix: "signUp" });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [githubError, setGithubError] = useState<string | null>(null);
@@ -69,9 +67,9 @@ const RegisterForm: React.FC = () => {
         >
           <CheckCircle2 size={18} className="text-white mr-2" />
           <p className="text-sm text-white/70">
-            {t("success.registrationSuccess")}{" "}
+            "Your account has been created successfully"
             <Link to="/auth/sign-in" className="text-white underline">
-              {t("signInLink")}
+              "sign up"
             </Link>
           </p>
         </motion.div>
@@ -98,14 +96,14 @@ const RegisterForm: React.FC = () => {
             <input
               type="text"
               {...register("username", {
-                required: t("validation.usernameRequired"),
+                required: "Username Required",
                 minLength: {
                   value: 3,
-                  message: t("validation.usernameMinLength"),
+                  message: "Username Min Length is",
                 },
               })}
               className="flex-1 bg-transparent text-white text-center placeholder-white/40 focus:outline-none mx-3"
-              placeholder={t("usernamePlaceholder")}
+              placeholder="enter your username"
               disabled={isPending}
               onFocus={() => setGithubError(null)}
             />
@@ -126,11 +124,11 @@ const RegisterForm: React.FC = () => {
                 required: t("validation.emailRequired"),
                 pattern: {
                   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                  message: t("validation.emailInvalid"),
+                  message: "email is envalid",
                 },
               })}
               className="flex-1 bg-transparent text-white text-center placeholder-white/40 focus:outline-none mx-3"
-              placeholder={t("emailPlaceholder")}
+              placeholder="enter your email"
               disabled={isPending}
             />
           </div>
@@ -147,14 +145,14 @@ const RegisterForm: React.FC = () => {
             <input
               type={showPassword ? "text" : "password"}
               {...register("password1", {
-                required: t("validation.passwordRequired"),
+                required: "Password Required",
                 minLength: {
                   value: 6,
-                  message: t("validation.passwordMinLength"),
+                  message: "Password Min Length is",
                 },
               })}
               className="flex-1 bg-transparent text-white text-center placeholder-white/40 focus:outline-none mx-3"
-              placeholder={t("passwordPlaceholder")}
+              placeholder="enter your password"
               disabled={isPending}
             />
             <button
@@ -178,13 +176,12 @@ const RegisterForm: React.FC = () => {
             <input
               type={showConfirmPassword ? "text" : "password"}
               {...register("password2", {
-                required: t("validation.confirmPasswordRequired"),
+                required: "confirm Password is required",
                 validate: (value) =>
-                  value === watchedPassword ||
-                  t("validation.passwordsMustMatch"),
+                  value === watchedPassword || "passwordsMustMatch",
               })}
               className="flex-1 bg-transparent text-white text-center placeholder-white/40 focus:outline-none mx-3"
-              placeholder={t("confirmPasswordPlaceholder")}
+              placeholder="enter your password"
               disabled={isPending}
             />
             <button
@@ -231,18 +228,18 @@ const RegisterForm: React.FC = () => {
               ></path>
             </svg>
           ) : (
-            t("signUpButton")
+            "sign up"
           )}
         </motion.button>
       </form>
 
       <p className="text-xs text-white/40">
-        {t("signInText")}{" "}
+        "sign in"
         <Link
           to="/auth/sign-in"
           className="underline text-white/40 hover:text-white/60 transition-colors"
         >
-          {t("signInLink")}
+          "sign in"
         </Link>
       </p>
     </motion.div>

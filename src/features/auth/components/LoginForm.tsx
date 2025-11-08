@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { AlertTriangle, Lock, User } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useLogin } from "../hooks/login.hooks";
 
@@ -12,7 +11,6 @@ interface LoginFormInputs {
 }
 
 const LoginForm: React.FC = () => {
-  const { t } = useTranslation("auth", { keyPrefix: "signIn" });
   const [githubError, setGithubError] = useState<string | null>(null);
 
   const {
@@ -57,10 +55,10 @@ const LoginForm: React.FC = () => {
             <input
               type="text"
               {...register("username", {
-                required: t("validation.usernameRequired"),
+                required: "Username Required",
               })}
               className="flex-1 bg-transparent text-white text-center placeholder-white/40 focus:outline-none mx-3"
-              placeholder={t("usernamePlaceholder")}
+              placeholder="enter your username"
               disabled={isPending}
               onFocus={() => setGithubError(null)}
             />
@@ -78,14 +76,14 @@ const LoginForm: React.FC = () => {
             <input
               type={"password"}
               {...register("password", {
-                required: t("validation.passwordRequired"),
+                required: "Password Required",
                 minLength: {
                   value: 6,
-                  message: t("validation.passwordMinLength"),
+                  message: "password min length is ",
                 },
               })}
               className="flex-1 bg-transparent text-white text-center placeholder-white/40 focus:outline-none mx-3"
-              placeholder={t("passwordPlaceholder")}
+              placeholder="enter your password"
               disabled={isPending}
             />
           </div>
@@ -125,18 +123,18 @@ const LoginForm: React.FC = () => {
               ></path>
             </svg>
           ) : (
-            t("signInButton")
+            "sign in"
           )}
         </motion.button>
       </form>
 
       <p className="text-xs text-white/40">
-        {t("signUpText")}{" "}
+        {"sign up"}{" "}
         <Link
           to="/auth/sign-up"
           className="underline text-white/40 hover:text-white/60 transition-colors"
         >
-          {t("signUpLink")}
+          "sign up"
         </Link>
       </p>
     </motion.div>

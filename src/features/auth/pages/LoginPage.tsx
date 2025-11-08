@@ -2,11 +2,10 @@ import { motion } from "framer-motion";
 import React from "react";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 import { CanvasRevealEffect, LoginForm } from "../components";
-import { useTranslation } from "react-i18next";
 
 const LoginPage: React.FC = () => {
   useDocumentTitle("Login | Tabarzin");
-  const { t } = useTranslation("auth", { keyPrefix: "signIn" });
+
   return (
     <div className="flex w-full flex-col min-h-screen bg-black relative">
       {/* Canvas Background */}
@@ -38,11 +37,9 @@ const LoginPage: React.FC = () => {
             className="text-center mb-8"
           >
             <h1 className="text-[2.5rem] font-bold leading-[1.1] text-white">
-              {t("title")}
+              sign in page
             </h1>
-            <p className="text-[1.8rem] text-white/70 font-light">
-              {t("subtitle")}
-            </p>
+            <p className="text-[1.8rem] text-white/70 font-light">sign in</p>
           </motion.div>
           <LoginForm />
         </div>

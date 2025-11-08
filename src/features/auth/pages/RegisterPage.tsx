@@ -1,12 +1,10 @@
-import React from "react";
 import { motion } from "framer-motion";
+import React from "react";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 import { CanvasRevealEffect, RegisterForm } from "../components";
-import { useTranslation } from "react-i18next";
 
 const RegisterPage: React.FC = () => {
   useDocumentTitle("Register | Tabarzin");
-  const { t } = useTranslation("auth", { keyPrefix: "signUp" });
   return (
     <div className="flex w-full flex-col min-h-screen bg-black relative">
       {/* Canvas Background */}
@@ -39,11 +37,9 @@ const RegisterPage: React.FC = () => {
             className="text-center mb-8"
           >
             <h1 className="text-[2.5rem] font-bold leading-[1.1] text-white">
-              {t("title")}
+              register page
             </h1>
-            <p className="text-[1.8rem] text-white/70 font-light">
-              {t("subtitle")}
-            </p>
+            <p className="text-[1.8rem] text-white/70 font-light">register</p>
           </motion.div>
           <RegisterForm />
         </div>
