@@ -4,15 +4,13 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
 import { API_TIMEOUT, getApiUrl } from "./config";
+import { AUTH_STORAGE_KEY } from "../config/constants";
 
 // Create axios instance with default config
 const axiosClient: AxiosInstance = axios.create({
   baseURL: getApiUrl(),
   timeout: API_TIMEOUT,
 });
-
-// Helper function to get auth token
-const AUTH_STORAGE_KEY = "tabarzin_auth";
 
 const getAuthToken = (): string | null => {
   try {
