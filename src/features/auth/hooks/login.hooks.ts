@@ -1,11 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { useAuthApi } from "../api/auth.api";
 import { useAuthStore } from "../store/auth.store";
 import { useMutation } from "@tanstack/react-query";
 import { LoginRequest, LoginResponse } from "../types/auth.types";
+import { loginRequest } from "../api/auth.api";
 
 export const useLogin = () => {
-  const { loginRequest } = useAuthApi();
   const setAuthData = useAuthStore((state) => state.setAuthData);
   const navigate = useNavigate();
 

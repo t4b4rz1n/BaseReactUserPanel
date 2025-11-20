@@ -1,12 +1,10 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { useAuthStore } from "../store/auth.store";
-import { useAuthApi } from "../api/auth.api";
+import { verifyToken } from "../api/auth.api";
 
 export const useAuth = () => {
   const authStore = useAuthStore();
   const { access, clearAuth } = authStore;
-  // Keep API methods stable to avoid re-triggering effects on every render
-  const { verifyToken } = useMemo(() => useAuthApi(), []);
 
   useEffect(() => {
     const validateAuthState = async () => {
@@ -19,7 +17,6 @@ export const useAuth = () => {
       }
     };
 
-    // Run only when access token changes
     validateAuthState();
   }, [access, verifyToken, clearAuth]);
 
