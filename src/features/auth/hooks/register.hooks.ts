@@ -1,10 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { useAuthApi } from "../api/auth.api";
 import { useMutation } from "@tanstack/react-query";
 import { RegisterRequest } from "../types/auth.types";
+import { registerRequest } from "../api/auth.api";
 
 export const useRegister = () => {
-  const { registerRequest } = useAuthApi();
   const navigate = useNavigate();
 
   return useMutation<void, Error, RegisterRequest>({

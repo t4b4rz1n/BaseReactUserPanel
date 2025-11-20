@@ -1,5 +1,7 @@
 import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
 import { User } from "../types/auth.types";
+import { AUTH_STORAGE_KEY } from "../../../core/config/constants";
 
 export interface AuthState {
   user: User | null;
@@ -9,13 +11,11 @@ export interface AuthState {
 }
 
 interface AuthActions {
-  setAuthData: (data: Omit<AuthState, "isLoading">) => void;
-  updateUser: (user: User) => void;
+  setAuthData: (data: Omit<AuthState, "isLoading" | "isAuthenticated">) => void;
+  updateUser: (user: Partial<User>) => void;
   clearAuth: () => void;
   setLoading: (isLoading: boolean) => void;
 }
-
-const AUTH_STORAGE_KEY = "tabarzin_auth";
 
 const initialState: AuthState = {
   user: null,
@@ -24,95 +24,55 @@ const initialState: AuthState = {
   isLoading: true,
 };
 
-const loadPersistedAuthState = (): AuthState => {
-  try {
-    const storedAuth = localStorage.getItem(AUTH_STORAGE_KEY);
-    if (storedAuth) {
-      const parsedAuth = JSON.parse(storedAuth);
-
-      if (parsedAuth && parsedAuth.user && parsedAuth.token) {
-        return {
-          user: parsedAuth.user,
-          access: parsedAuth.token,
-          isAuthenticated: true,
-          isLoading: false,
-        };
-      }
-    }
-  } catch (error) {
-    console.error("Failed to load auth data from storage:", error);
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    sessionStorage.removeItem(AUTH_STORAGE_KEY);
-  }
-
-  return {
-    ...initialState,
-    isLoading: false,
-  };
-};
-
-export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
-  ...loadPersistedAuthState(),
-
-  setAuthData: (data) => {
-    const newState = {
-      ...data,
-      isAuthenticated: Boolean(data.user && data.access),
-      isLoading: false,
-    };
-    set(newState);
-
-    localStorage.setItem(
-      AUTH_STORAGE_KEY,
-      JSON.stringify({
-        user: data.user,
-        token: data.access,
-        isAuthenticated: Boolean(data.user && data.access),
-      })
-    );
-  },
-
-  updateUser: (user) => {
-    const currentUser = get().user;
-
-    if (!currentUser) return;
-
-    const updatedState = {
-      ...get(),
-      user: {
-        ...currentUser,
-        ...user,
-      },
-    };
-
-    set(updatedState);
-
-    localStorage.setItem(
-      AUTH_STORAGE_KEY,
-      JSON.stringify({
-        user: updatedState.user,
-        token: updatedState.access,
-        isAuthenticated: updatedState.isAuthenticated,
-      })
-    );
-  },
-
-  clearAuth: () => {
-    set({
+export const useAuthStore = create<AuthState & AuthActions>()(
+  persist(
+    (set, get) => ({
       ...initialState,
-      isLoading: false,
-    });
 
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      setAuthData: (data) => {
+        set({
+          user: data.user,
+          access: data.access,
+          isAuthenticated: Boolean(data.user && data.access),
+          isLoading: false,
+        });
+      },
 
-    document.cookie =
-      "access_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie =
-      "refresh_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-  },
+      updateUser: (userData) => {
+        const currentUser = get().user;
+        if (!currentUser) return;
 
-  setLoading: (isLoading) => {
-    set({ isLoading });
-  },
-}));
+        set(() => ({
+          user: { ...currentUser, ...userData } as User,
+        }));
+      },
+
+      clearAuth: () => {
+        set({
+          user: null,
+          access: null,
+          isAuthenticated: false,
+          isLoading: false,
+        });
+      },
+
+      setLoading: (isLoading) => {
+        set({ isLoading });
+      },
+    }),
+    {
+      name: AUTH_STORAGE_KEY, // نام کلید در LocalStorage
+      storage: createJSONStorage(() => localStorage), // نوع ذخیره‌سازی
+
+      partialize: (state) => ({
+        user: state.user,
+        access: state.access,
+        isAuthenticated: state.isAuthenticated,
+      }),
+
+      onRehydrateStorage: () => (state) => {
+        state?.setLoading(false);
+      },
+    }
+  )
+);
