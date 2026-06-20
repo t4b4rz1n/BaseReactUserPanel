@@ -48,7 +48,7 @@ export const verifyToken = async (token: string): Promise<boolean> => {
   try {
     await ApiService.post(AUTH_API_ENDPOINTS.VERIFY_TOKEN, { token });
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 };

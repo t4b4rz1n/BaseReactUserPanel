@@ -20,8 +20,8 @@ export interface ApiResponse<DataType> {
 }
 
 export interface RequestOptions {
-  params?: Record<string, any>;
-  data?: any;
+  params?: Record<string, unknown>;
+  data?: unknown;
   onUploadProgress?: AxiosRequestConfig["onUploadProgress"];
 }
 
@@ -29,7 +29,7 @@ export class ApiService {
   /**
    * GET request with better type safety
    */
-  static async get<T = any>(
+  static async get<T = unknown>(
     endpoint: string,
     options?: RequestOptions
   ): Promise<ApiResponse<T>> {
@@ -42,7 +42,7 @@ export class ApiService {
   /**
    * GET request for paginated lists
    */
-  static async getList<T = any>(
+  static async getList<T = unknown>(
     endpoint: string,
     options?: RequestOptions
   ): Promise<ApiResponse<ApiResponseList<T>>> {
@@ -58,9 +58,9 @@ export class ApiService {
   /**
    * POST request
    */
-  static async post<T = any>(
+  static async post<T = unknown>(
     endpoint: string,
-    data?: any,
+    data?: unknown,
     options?: RequestOptions
   ): Promise<ApiResponse<T>> {
     const response = await axiosClient.post<ApiResponse<T>>(endpoint, data, {
@@ -73,9 +73,9 @@ export class ApiService {
   /**
    * PUT request
    */
-  static async put<T = any>(
+  static async put<T = unknown>(
     endpoint: string,
-    data?: any,
+    data?: unknown,
     options?: RequestOptions
   ): Promise<ApiResponse<T>> {
     const response = await axiosClient.put<ApiResponse<T>>(endpoint, data, {
@@ -88,9 +88,9 @@ export class ApiService {
   /**
    * PATCH request
    */
-  static async patch<T = any>(
+  static async patch<T = unknown>(
     endpoint: string,
-    data?: any,
+    data?: unknown,
     options?: RequestOptions
   ): Promise<ApiResponse<T>> {
     const response = await axiosClient.patch<ApiResponse<T>>(endpoint, data, {
@@ -103,7 +103,7 @@ export class ApiService {
   /**
    * DELETE request
    */
-  static async delete<T = any>(
+  static async delete<T = unknown>(
     endpoint: string,
     options?: RequestOptions
   ): Promise<ApiResponse<T>> {

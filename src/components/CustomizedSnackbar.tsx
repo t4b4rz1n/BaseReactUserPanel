@@ -1,37 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from "lucide-react";
-import React, { useEffect, useState } from "react";
-import { create } from "zustand";
+import React, { useCallback, useEffect, useState } from "react";
+import { useAlert } from "../hooks/useAlert";
 
 // interfaces
 interface NotificationIcons {
   [key: string]: React.ReactNode;
 }
-
-interface SnackbarState {
-  open?: boolean;
-  message?: string;
-  severity?: "success" | "error" | "warning" | "info";
-  loading?: boolean;
-}
-
-interface Alert {
-  snackbar: SnackbarState;
-  setSnackbar: (state: SnackbarState) => void;
-}
-
-// useAlert hook
-
-export const useAlert = create<Alert>((set) => ({
-  snackbar: {
-    open: false,
-    message: "",
-    severity: "success",
-    loading: false,
-  },
-  setSnackbar: (snackbar) =>
-    set((state) => ({ snackbar: { ...state.snackbar, ...snackbar } })),
-}));
 
 // CustomizedSnackbar component
 
@@ -43,12 +18,12 @@ const CustomizedSnackbar: React.FC = () => {
 
   const [progress, setProgress] = useState(100);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setTimeout(() => {
       setSnackbar({ open: false, message: "", severity: "success" });
       setProgress(100);
     }, 300);
-  };
+  }, [setSnackbar]);
 
   useEffect(() => {
     if (snackbar.open) {
@@ -71,7 +46,7 @@ const CustomizedSnackbar: React.FC = () => {
 
       return () => clearInterval(timer);
     }
-  }, [snackbar.open]);
+  }, [snackbar.open, handleClose]);
 
   const icons: NotificationIcons = {
     success: <CheckCircle className="w-6 h-6" />,

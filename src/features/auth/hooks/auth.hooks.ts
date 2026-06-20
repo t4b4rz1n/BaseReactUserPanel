@@ -12,13 +12,13 @@ export const useAuth = () => {
       try {
         const isValid = await verifyToken(access);
         if (!isValid) clearAuth();
-      } catch (error) {
+      } catch {
         clearAuth();
       }
     };
 
     validateAuthState();
-  }, [access, verifyToken, clearAuth]);
+  }, [access, clearAuth]);
 
   return authStore;
 };

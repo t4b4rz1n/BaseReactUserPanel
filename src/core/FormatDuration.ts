@@ -32,7 +32,7 @@ export const FormatDuration = (duration?: string | null): string => {
     const value = Math.floor(totalSeconds / unit.divisor);
 
     return `${value}${unit.key}`;
-  } catch (error) {
+  } catch {
     return "0s";
   }
 };

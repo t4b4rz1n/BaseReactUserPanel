@@ -3,7 +3,6 @@ import { useMemo } from "react";
 
 interface UsePaginationProps {
   totalPage: number;
-  pageSize: number;
   siblingCount?: number;
   currentPage: number;
 }
@@ -17,7 +16,6 @@ const range = (start: number, end: number) => {
 
 export const usePagination = ({
   totalPage,
-  pageSize,
   siblingCount = 1,
   currentPage,
 }: UsePaginationProps) => {
@@ -77,7 +75,7 @@ export const usePagination = ({
       const middleRange = range(leftSiblingIndex, rightSiblingIndex);
       return [firstPageIndex, DOTS, ...middleRange, DOTS, lastPageIndex];
     }
-  }, [totalPage, pageSize, siblingCount, currentPage]);
+  }, [totalPage, siblingCount, currentPage]);
 
   return paginationRange;
 };

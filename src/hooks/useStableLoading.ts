@@ -7,9 +7,9 @@ export const useStableLoading = (
   const [isStableLoading, setIsStableLoading] = useState(true);
   const [previousLoading, setPreviousLoading] = useState(true);
 
-  useEffect(() => {
-    const isCurrentlyLoading = loadingStates.some((state) => state);
+  const isCurrentlyLoading = loadingStates.some((state) => state);
 
+  useEffect(() => {
     if (!isCurrentlyLoading && previousLoading) {
       const timer = setTimeout(() => {
         setIsStableLoading(false);
@@ -23,7 +23,7 @@ export const useStableLoading = (
     }
 
     setPreviousLoading(isCurrentlyLoading);
-  }, [...loadingStates]);
+  }, [isCurrentlyLoading, previousLoading, delay]);
 
   return isStableLoading;
 };

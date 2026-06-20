@@ -1,6 +1,6 @@
 import { ApiService } from "./api/apiService"; // <-- Use modern ApiService
 
-type DataObject = { [key: string]: any };
+type DataObject = { [key: string]: unknown };
 
 const saveJSON = (data: DataObject[], filename: string) => {  
   const blob = new Blob([JSON.stringify(data, null, 2)], {

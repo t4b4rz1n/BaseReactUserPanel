@@ -7,7 +7,7 @@ export const getErrorMessage = (
   }
 
   if (error && typeof error === "object") {
-    const err = error as any;
+    const err = error as Record<string, unknown>;
 
     if (err.message && typeof err.message === "string") {
       return err.message;

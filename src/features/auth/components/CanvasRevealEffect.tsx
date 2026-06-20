@@ -113,7 +113,7 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
     window.addEventListener("resize", resizeCanvas);
 
     const random = (x: number, y: number): number => {
-      const PHI = 1.61803398874989484820459;
+      const PHI = 1.618033988749895;
       return Math.abs(Math.sin(x * PHI + y) * 43758.5453123) % 1;
     };
 

@@ -14,13 +14,14 @@ const axiosClient: AxiosInstance = axios.create({
 
 const getAuthToken = (): string | null => {
   try {
-    const authData = JSON.parse(
-      localStorage.getItem(AUTH_STORAGE_KEY) || "null"
-    );
-    if (authData?.isAuthenticated) {
-      return `Bearer ${authData.token}`;
+    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!stored) return null;
+    const authData = JSON.parse(stored);
+    const state = authData?.state;
+    if (state?.isAuthenticated && state?.access) {
+      return `Bearer ${state.access}`;
     }
-    if (authData && !authData.isAuthenticated) {
+    if (state && !state.isAuthenticated) {
       localStorage.removeItem(AUTH_STORAGE_KEY);
     }
   } catch (e) {

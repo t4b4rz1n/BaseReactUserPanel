@@ -17,7 +17,6 @@ export const useLogin = () => {
       setAuthData({
         user: data.user,
         access: data.access,
-        isAuthenticated: true,
       });
 
       navigate("/");
